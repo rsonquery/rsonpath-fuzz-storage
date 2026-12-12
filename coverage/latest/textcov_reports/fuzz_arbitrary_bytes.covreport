@@ -1545,9 +1545,9 @@ _RNvMs7_NtCs29MhAWKTduB_8rsonpath9automatonNtB5_10StateTable17array_transitions:
   422|  4.85k|        &self.array_transitions
   423|  4.85k|    }
 _RNvMs7_NtCs29MhAWKTduB_8rsonpath9automatonNtB5_10StateTable18member_transitions:
-  431|  9.84k|    pub fn member_transitions(&self) -> &[MemberTransition] {
-  432|  9.84k|        &self.member_transitions
-  433|  9.84k|    }
+  431|  9.85k|    pub fn member_transitions(&self) -> &[MemberTransition] {
+  432|  9.85k|        &self.member_transitions
+  433|  9.85k|    }
 _RNvMs6_NtCs29MhAWKTduB_8rsonpath9automatonNtB5_9Automaton3newCscXExyV5GgSL_20fuzz_arbitrary_bytes:
   164|    549|    pub fn new(query: &JsonPathQuery) -> Result<Self, CompilerError> {
   165|    549|        let nfa = NondeterministicAutomaton::new(query)?;
@@ -2278,16 +2278,16 @@ _RNvXs_NtNtCs29MhAWKTduB_8rsonpath9automaton5stateNtB4_15StateAttributesINtNtCs6
    83|  1.64k|    }
 
 _RINvMNtNtNtCs29MhAWKTduB_8rsonpath14classification6quotes9avx512_64NtB3_21BlockAvx512Classifier8classifyRShECscXExyV5GgSL_20fuzz_arbitrary_bytes:
-   22|  2.51k|    unsafe fn classify<'a, B: InputBlock<'a, 64>>(&mut self, block: &B) -> u64 {
+   22|  2.49k|    unsafe fn classify<'a, B: InputBlock<'a, 64>>(&mut self, block: &B) -> u64 {
    23|       |        block!(block[..64]);
    24|       |
-   25|  2.51k|        let classification = vector_512::classify_block(block);
+   25|  2.49k|        let classification = vector_512::classify_block(block);
    26|       |
-   27|  2.51k|        let slashes = classification.slashes;
-   28|  2.51k|        let quotes = classification.quotes;
+   27|  2.49k|        let slashes = classification.slashes;
+   28|  2.49k|        let quotes = classification.quotes;
    29|       |
-   30|  2.51k|        self.internal_classifier.classify(slashes, quotes)
-   31|  2.51k|    }
+   30|  2.49k|        self.internal_classifier.classify(slashes, quotes)
+   31|  2.49k|    }
 _RNvMNtNtNtCs29MhAWKTduB_8rsonpath14classification6quotes9avx512_64NtB2_21BlockAvx512Classifier3new:
    15|    549|    fn new() -> Self {
    16|    549|        Self {
@@ -2307,47 +2307,47 @@ _RINvXs_NtNtNtCs29MhAWKTduB_8rsonpath14classification6quotes9avx512_64NtB5_11Con
    36|    549|                }
    37|    549|            }
 _RNvXs0_NtNtNtCs29MhAWKTduB_8rsonpath14classification6quotes9avx512_64INtB5_23Avx512QuoteClassifier64INtNtNtBb_5input8borrowed26BorrowedBytesBlockIteratorNtNtB1F_7padding19TwoSidesPaddedInputINtNtNtBb_6result5nodes13NodesRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB37_5MatchEEKj40_EENtBb_16FallibleIterator4nextCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-   86|  2.84k|            fn next(&mut self) -> Result<Option<Self::Item>, Self::Error> {
-   87|  2.84k|                match self.iter.next().e()? {
-   88|  2.51k|                    Some(block) => {
+   86|  2.82k|            fn next(&mut self) -> Result<Option<Self::Item>, Self::Error> {
+   87|  2.82k|                match self.iter.next().e()? {
+   88|  2.49k|                    Some(block) => {
    89|       |                        // SAFETY: target_feature invariant
-   90|  2.51k|                        let mask = unsafe { self.classifier.classify(&block) };
-   91|  2.51k|                        let classified_block = QuoteClassifiedBlock {
-   92|  2.51k|                            block,
-   93|  2.51k|                            within_quotes_mask: mask,
-   94|  2.51k|                        };
-   95|  2.51k|                        Ok(Some(classified_block))
+   90|  2.49k|                        let mask = unsafe { self.classifier.classify(&block) };
+   91|  2.49k|                        let classified_block = QuoteClassifiedBlock {
+   92|  2.49k|                            block,
+   93|  2.49k|                            within_quotes_mask: mask,
+   94|  2.49k|                        };
+   95|  2.49k|                        Ok(Some(classified_block))
    96|       |                    }
-   97|    337|                    None => Ok(None),
+   97|    336|                    None => Ok(None),
    98|       |                }
-   99|  2.84k|            }
+   99|  2.82k|            }
 _RNvXs1_NtNtNtCs29MhAWKTduB_8rsonpath14classification6quotes9avx512_64INtB5_23Avx512QuoteClassifier64INtNtNtBb_5input8borrowed26BorrowedBytesBlockIteratorNtNtB1F_7padding19TwoSidesPaddedInputINtNtNtBb_6result5nodes13NodesRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB37_5MatchEEKj40_EEINtB7_23QuoteClassifiedIteratorB1A_yKB4t_E10get_offsetCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-  107|  26.4k|            fn get_offset(&self) -> usize {
-  108|  26.4k|                self.iter.get_offset() - $size
-  109|  26.4k|            }
+  107|  26.5k|            fn get_offset(&self) -> usize {
+  108|  26.5k|                self.iter.get_offset() - $size
+  109|  26.5k|            }
 
 _RNvMNtNtNtNtCs29MhAWKTduB_8rsonpath14classification6quotes6shared7mask_64NtB2_20BlockClassifier64Bit19get_prev_quote_mask:
-   49|  2.51k|    fn get_prev_quote_mask(&self) -> u64 {
-   50|  2.51k|        u64::from((self.prev_block_mask & 0x02) >> 1)
-   51|  2.51k|    }
+   49|  2.49k|    fn get_prev_quote_mask(&self) -> u64 {
+   50|  2.49k|        u64::from((self.prev_block_mask & 0x02) >> 1)
+   51|  2.49k|    }
 _RNvMNtNtNtNtCs29MhAWKTduB_8rsonpath14classification6quotes6shared7mask_64NtB2_20BlockClassifier64Bit19get_prev_slash_mask:
-   44|  2.57k|    fn get_prev_slash_mask(&self) -> u64 {
-   45|  2.57k|        u64::from(self.prev_block_mask & 0x01)
-   46|  2.57k|    }
+   44|  2.55k|    fn get_prev_slash_mask(&self) -> u64 {
+   45|  2.55k|        u64::from(self.prev_block_mask & 0x01)
+   46|  2.55k|    }
 _RNvMNtNtNtNtCs29MhAWKTduB_8rsonpath14classification6quotes6shared7mask_64NtB2_20BlockClassifier64Bit22update_prev_block_mask:
-   31|  2.51k|    fn update_prev_block_mask(&mut self, set_slash_mask: bool, quotes: u64) {
-   32|  2.51k|        let slash_mask = u8::from(set_slash_mask);
-   33|  2.51k|        let quote_mask = (((quotes & (1 << 63)) >> 62) as u8) & 0x02;
-   34|  2.51k|        self.prev_block_mask = slash_mask | quote_mask;
-   35|  2.51k|    }
+   31|  2.49k|    fn update_prev_block_mask(&mut self, set_slash_mask: bool, quotes: u64) {
+   32|  2.49k|        let slash_mask = u8::from(set_slash_mask);
+   33|  2.49k|        let quote_mask = (((quotes & (1 << 63)) >> 62) as u8) & 0x02;
+   34|  2.49k|        self.prev_block_mask = slash_mask | quote_mask;
+   35|  2.49k|    }
 _RNvMNtNtNtNtCs29MhAWKTduB_8rsonpath14classification6quotes6shared7mask_64NtB2_20BlockClassifier64Bit3new:
    26|    549|    pub(crate) fn new() -> Self {
    27|    549|        Self { prev_block_mask: 0 }
    28|    549|    }
 _RNvMNtNtNtNtCs29MhAWKTduB_8rsonpath14classification6quotes6shared7mask_64NtB2_20BlockClassifier64Bit8classify:
-   55|  2.51k|    pub(crate) unsafe fn classify(&mut self, slashes: u64, quotes: u64) -> u64 {
-   56|  2.51k|        let (escaped, set_prev_slash_mask) = if slashes == 0 {
-   57|  2.44k|            (self.get_prev_slash_mask(), false)
+   55|  2.49k|    pub(crate) unsafe fn classify(&mut self, slashes: u64, quotes: u64) -> u64 {
+   56|  2.49k|        let (escaped, set_prev_slash_mask) = if slashes == 0 {
+   57|  2.42k|            (self.get_prev_slash_mask(), false)
    58|       |        } else {
    59|     69|            let slashes_excluding_escaped_first = slashes & !self.get_prev_slash_mask();
    60|     69|            let starts = slashes_excluding_escaped_first & !(slashes_excluding_escaped_first << 1);
@@ -2365,13 +2365,13 @@ _RNvMNtNtNtNtCs29MhAWKTduB_8rsonpath14classification6quotes6shared7mask_64NtB2_2
    72|     69|            (escaped, set_prev_slash_mask)
    73|       |        };
    74|       |
-   75|  2.51k|        let nonescaped_quotes = (quotes & !escaped) ^ self.get_prev_quote_mask();
+   75|  2.49k|        let nonescaped_quotes = (quotes & !escaped) ^ self.get_prev_quote_mask();
    76|       |
-   77|  2.51k|        let nonescaped_quotes_vector = _mm_set_epi64x(0, nonescaped_quotes as i64);
-   78|  2.51k|        let cumulative_xor = _mm_clmulepi64_si128::<0>(nonescaped_quotes_vector, all_ones128());
+   77|  2.49k|        let nonescaped_quotes_vector = _mm_set_epi64x(0, nonescaped_quotes as i64);
+   78|  2.49k|        let cumulative_xor = _mm_clmulepi64_si128::<0>(nonescaped_quotes_vector, all_ones128());
    79|       |
-   80|  2.51k|        let within_quotes = _mm_cvtsi128_si64(cumulative_xor) as u64;
-   81|  2.51k|        self.update_prev_block_mask(set_prev_slash_mask, within_quotes);
+   80|  2.49k|        let within_quotes = _mm_cvtsi128_si64(cumulative_xor) as u64;
+   81|  2.49k|        self.update_prev_block_mask(set_prev_slash_mask, within_quotes);
    82|       |
    83|       |        bin_u64!("slashes", slashes);
    84|       |        bin_u64!("quotes", quotes);
@@ -2382,31 +2382,31 @@ _RNvMNtNtNtNtCs29MhAWKTduB_8rsonpath14classification6quotes6shared7mask_64NtB2_2
    89|       |        bin_u64!("nonescaped_quotes", nonescaped_quotes);
    90|       |        bin_u64!("within_quotes", within_quotes);
    91|       |
-   92|  2.51k|        within_quotes
-   93|  2.51k|    }
+   92|  2.49k|        within_quotes
+   93|  2.49k|    }
 _RNvNtNtNtNtCs29MhAWKTduB_8rsonpath14classification6quotes6shared7mask_6411all_ones128:
-   13|  2.51k|unsafe fn all_ones128() -> __m128i {
-   14|  2.51k|    _mm_set1_epi8(0xFF_u8 as i8)
-   15|  2.51k|}
+   13|  2.49k|unsafe fn all_ones128() -> __m128i {
+   14|  2.49k|    _mm_set1_epi8(0xFF_u8 as i8)
+   15|  2.49k|}
 
 _RNvNtNtNtNtCs29MhAWKTduB_8rsonpath14classification6quotes6shared10vector_51210quote_mask:
-    7|  2.51k|pub(crate) unsafe fn quote_mask() -> __m512i {
-    8|  2.51k|    _mm512_set1_epi8(b'"' as i8)
-    9|  2.51k|}
+    7|  2.49k|pub(crate) unsafe fn quote_mask() -> __m512i {
+    8|  2.49k|    _mm512_set1_epi8(b'"' as i8)
+    9|  2.49k|}
 _RNvNtNtNtNtCs29MhAWKTduB_8rsonpath14classification6quotes6shared10vector_51210slash_mask:
-   12|  2.51k|pub(crate) unsafe fn slash_mask() -> __m512i {
-   13|  2.51k|    _mm512_set1_epi8(b'\\' as i8)
-   14|  2.51k|}
+   12|  2.49k|pub(crate) unsafe fn slash_mask() -> __m512i {
+   13|  2.49k|    _mm512_set1_epi8(b'\\' as i8)
+   14|  2.49k|}
 _RNvNtNtNtNtCs29MhAWKTduB_8rsonpath14classification6quotes6shared10vector_51214classify_block:
-   18|  2.51k|pub(crate) unsafe fn classify_block(block: &[u8]) -> BlockClassification512 {
-   19|  2.51k|    let byte_vector = _mm512_loadu_si512(block.as_ptr().cast());
+   18|  2.49k|pub(crate) unsafe fn classify_block(block: &[u8]) -> BlockClassification512 {
+   19|  2.49k|    let byte_vector = _mm512_loadu_si512(block.as_ptr().cast());
    20|       |
-   21|  2.51k|    let slashes = _mm512_cmpeq_epi8_mask(byte_vector, slash_mask());
+   21|  2.49k|    let slashes = _mm512_cmpeq_epi8_mask(byte_vector, slash_mask());
    22|       |
-   23|  2.51k|    let quotes = _mm512_cmpeq_epi8_mask(byte_vector, quote_mask());
+   23|  2.49k|    let quotes = _mm512_cmpeq_epi8_mask(byte_vector, quote_mask());
    24|       |
-   25|  2.51k|    BlockClassification512 { slashes, quotes }
-   26|  2.51k|}
+   25|  2.49k|    BlockClassification512 { slashes, quotes }
+   26|  2.49k|}
 
 _RNvMs0_NtNtCs29MhAWKTduB_8rsonpath14classification4simdINtB5_12ResolvedSimdNtNtNtB7_6quotes9avx512_6411ConstructorNtNtNtB7_10structural9avx512_6411ConstructorNtNtNtB7_5depth9avx512_6411ConstructorNtNtNtB7_6memmem9avx512_6411ConstructorKj1_E3newCscXExyV5GgSL_20fuzz_arbitrary_bytes:
   340|    549|    pub(crate) fn new() -> Self {
@@ -2505,31 +2505,31 @@ _RNvMs2_NtNtCs29MhAWKTduB_8rsonpath14classification4simdNtB5_17SimdConfiguration
   487|    549|    }
 
 _RNvMNtNtCs29MhAWKTduB_8rsonpath14classification10structuralNtB2_10Structural6offset:
-   69|  23.7k|    pub fn offset(self, amount: usize) -> Self {
-   70|  23.7k|        match self {
+   69|  23.8k|    pub fn offset(self, amount: usize) -> Self {
+   70|  23.8k|        match self {
    71|  2.53k|            Closing(b, idx) => Closing(b, idx + amount),
-   72|  3.99k|            Colon(idx) => Colon(idx + amount),
+   72|  4.05k|            Colon(idx) => Colon(idx + amount),
    73|  10.6k|            Opening(b, idx) => Opening(b, idx + amount),
    74|  6.60k|            Comma(idx) => Comma(idx + amount),
    75|       |        }
-   76|  23.7k|    }
+   76|  23.8k|    }
 
 _RINvMNtNtNtCs29MhAWKTduB_8rsonpath14classification10structural9avx512_64NtB3_23BlockAvx512Classifier648classifyRShECscXExyV5GgSL_20fuzz_arbitrary_bytes:
-   26|  5.13k|    unsafe fn classify<'i, B: InputBlock<'i, 64>>(
-   27|  5.13k|        &mut self,
-   28|  5.13k|        quote_classified_block: QuoteClassifiedBlock<B, u64, 64>,
-   29|  5.13k|    ) -> mask_64::StructuralsBlock<B> {
-   30|  5.13k|        let block = &quote_classified_block.block;
-   31|  5.13k|        let classification = self.internal_classifier.classify_block(block);
+   26|  5.09k|    unsafe fn classify<'i, B: InputBlock<'i, 64>>(
+   27|  5.09k|        &mut self,
+   28|  5.09k|        quote_classified_block: QuoteClassifiedBlock<B, u64, 64>,
+   29|  5.09k|    ) -> mask_64::StructuralsBlock<B> {
+   30|  5.09k|        let block = &quote_classified_block.block;
+   31|  5.09k|        let classification = self.internal_classifier.classify_block(block);
    32|       |
-   33|  5.13k|        let structural = classification.structural;
-   34|  5.13k|        let nonquoted_structural = structural & !quote_classified_block.within_quotes_mask;
+   33|  5.09k|        let structural = classification.structural;
+   34|  5.09k|        let nonquoted_structural = structural & !quote_classified_block.within_quotes_mask;
    35|       |
    36|       |        bin_u64!("structural", structural);
    37|       |        bin_u64!("nonquoted_structural", nonquoted_structural);
    38|       |
-   39|  5.13k|        mask_64::StructuralsBlock::new(quote_classified_block, nonquoted_structural)
-   40|  5.13k|    }
+   39|  5.09k|        mask_64::StructuralsBlock::new(quote_classified_block, nonquoted_structural)
+   40|  5.09k|    }
 _RNvMNtNtNtCs29MhAWKTduB_8rsonpath14classification10structural9avx512_64NtB2_23BlockAvx512Classifier643new:
    18|    549|    fn new() -> Self {
    19|    549|        Self {
@@ -2547,14 +2547,14 @@ _RNvMs0_NtNtNtCs29MhAWKTduB_8rsonpath14classification10structural9avx512_64INtB5
 _RNvXs1_NtNtNtCs29MhAWKTduB_8rsonpath14classification10structural9avx512_64INtB5_18Avx512Classifier64INtNtNtBb_5input8borrowed26BorrowedBytesBlockIteratorNtNtB1F_7padding19TwoSidesPaddedInputINtNtNtBb_6result5nodes13NodesRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB37_5MatchEEKj40_EINtNtNtB9_6quotes9avx512_6423Avx512QuoteClassifier64B1A_EENtBb_16FallibleIterator4nextCscXExyV5GgSL_20fuzz_arbitrary_bytes:
    90|  24.1k|            fn next(&mut self) -> Result<Option<Structural>, Self::Error> {
    91|  26.6k|                while self.current_block_is_spent() {
-   92|  2.84k|                    match self.iter.next() {
-   93|  2.51k|                        Ok(Some(block)) => {
-   94|  2.51k|                            // SAFETY: target_feature invariant
-   95|  2.51k|                            self.block = unsafe { Some(self.classifier.classify(block)) };
-   96|  2.51k|                        }
+   92|  2.82k|                    match self.iter.next() {
+   93|  2.49k|                        Ok(Some(block)) => {
+   94|  2.49k|                            // SAFETY: target_feature invariant
+   95|  2.49k|                            self.block = unsafe { Some(self.classifier.classify(block)) };
+   96|  2.49k|                        }
    97|       |                        Ok(None) => {
-   98|    337|                            self.block = None;
-   99|    337|                            break;
+   98|    336|                            self.block = None;
+   99|    336|                            break;
   100|       |                        }
   101|      0|                        Err(err) => return Err(err),
   102|       |                    }
@@ -2580,9 +2580,9 @@ _RINvXs_NtNtNtCs29MhAWKTduB_8rsonpath14classification10structural9avx512_64NtB5_
    38|    549|                }
    39|    549|            }
 _RNCNCNvXs1_NtNtNtCs29MhAWKTduB_8rsonpath14classification10structural9avx512_64INtB9_18Avx512Classifier64INtNtNtBf_5input8borrowed26BorrowedBytesBlockIteratorNtNtB1J_7padding19TwoSidesPaddedInputINtNtNtBf_6result5nodes13NodesRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB3b_5MatchEEKj40_EINtNtNtBd_6quotes9avx512_6423Avx512QuoteClassifier64B1E_EENtBf_16FallibleIterator4next00CscXExyV5GgSL_20fuzz_arbitrary_bytes:
-  108|  23.7k|                    .and_then(|b| b.next().map(|x| x.offset(self.iter.get_offset()))))
+  108|  23.8k|                    .and_then(|b| b.next().map(|x| x.offset(self.iter.get_offset()))))
 _RNCNvXs1_NtNtNtCs29MhAWKTduB_8rsonpath14classification10structural9avx512_64INtB7_18Avx512Classifier64INtNtNtBd_5input8borrowed26BorrowedBytesBlockIteratorNtNtB1H_7padding19TwoSidesPaddedInputINtNtNtBd_6result5nodes13NodesRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB39_5MatchEEKj40_EINtNtNtBb_6quotes9avx512_6423Avx512QuoteClassifier64B1C_EENtBd_16FallibleIterator4next0CscXExyV5GgSL_20fuzz_arbitrary_bytes:
-  108|  23.7k|                    .and_then(|b| b.next().map(|x| x.offset(self.iter.get_offset()))))
+  108|  23.8k|                    .and_then(|b| b.next().map(|x| x.offset(self.iter.get_offset()))))
 _RNvMs0_NtNtNtCs29MhAWKTduB_8rsonpath14classification10structural9avx512_64INtB5_18Avx512Classifier64INtNtNtBb_5input8borrowed26BorrowedBytesBlockIteratorNtNtB1F_7padding19TwoSidesPaddedInputINtNtNtBb_6result5nodes13NodesRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB37_5MatchEEKj40_EINtNtNtB9_6quotes9avx512_6423Avx512QuoteClassifier64B1A_EE10reclassifyCscXExyV5GgSL_20fuzz_arbitrary_bytes:
    62|  2.68k|            fn reclassify(&mut self, idx: usize) {
    63|  2.68k|                if let Some(block) = self.block.take() {
@@ -2591,14 +2591,14 @@ _RNvMs0_NtNtNtCs29MhAWKTduB_8rsonpath14classification10structural9avx512_64INtB5
    66|       |                    debug!("relative_idx is {relative_idx}.");
    67|       |
    68|  2.68k|                    if relative_idx < $size {
-   69|  2.62k|                        debug!("need to reclassify.");
-   70|  2.62k|
-   71|  2.62k|                        let mask = <$mask_ty>::MAX << relative_idx;
-   72|  2.62k|                        // SAFETY: target_feature invariant
-   73|  2.62k|                        let mut new_block = unsafe { self.classifier.classify(quote_classified_block) };
-   74|  2.62k|                        new_block.structural_mask &= mask;
-   75|  2.62k|                        self.block = Some(new_block);
-   76|  2.62k|                    }
+   69|  2.60k|                        debug!("need to reclassify.");
+   70|  2.60k|
+   71|  2.60k|                        let mask = <$mask_ty>::MAX << relative_idx;
+   72|  2.60k|                        // SAFETY: target_feature invariant
+   73|  2.60k|                        let mut new_block = unsafe { self.classifier.classify(quote_classified_block) };
+   74|  2.60k|                        new_block.structural_mask &= mask;
+   75|  2.60k|                        self.block = Some(new_block);
+   76|  2.60k|                    }
    77|      0|                }
    78|  2.68k|            }
 _RNvXs2_NtNtNtCs29MhAWKTduB_8rsonpath14classification10structural9avx512_64INtB5_18Avx512Classifier64INtNtNtBb_5input8borrowed26BorrowedBytesBlockIteratorNtNtB1F_7padding19TwoSidesPaddedInputINtNtNtBb_6result5nodes13NodesRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB37_5MatchEEKj40_EINtNtNtB9_6quotes9avx512_6423Avx512QuoteClassifier64B1A_EEINtB7_18StructuralIteratorB1A_B4y_yKB4t_E14turn_colons_onCscXExyV5GgSL_20fuzz_arbitrary_bytes:
@@ -2650,24 +2650,24 @@ _RNvXs2_NtNtNtCs29MhAWKTduB_8rsonpath14classification10structural9avx512_64INtB5
   132|  6.80k|            }
 
 _RNvMNtNtNtNtCs29MhAWKTduB_8rsonpath14classification10structural6shared7mask_64INtB2_16StructuralsBlockRShE3newCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-   16|  5.13k|    pub(crate) fn new(block: QuoteClassifiedBlock<B, u64, SIZE>, structural_mask: u64) -> Self {
-   17|  5.13k|        Self {
-   18|  5.13k|            quote_classified: block,
-   19|  5.13k|            structural_mask,
-   20|  5.13k|        }
-   21|  5.13k|    }
+   16|  5.09k|    pub(crate) fn new(block: QuoteClassifiedBlock<B, u64, SIZE>, structural_mask: u64) -> Self {
+   17|  5.09k|        Self {
+   18|  5.09k|            quote_classified: block,
+   19|  5.09k|            structural_mask,
+   20|  5.09k|        }
+   21|  5.09k|    }
 _RNvMNtNtNtNtCs29MhAWKTduB_8rsonpath14classification10structural6shared7mask_64INtB2_16StructuralsBlockRShE8is_emptyCscXExyV5GgSL_20fuzz_arbitrary_bytes:
    24|  26.0k|    pub(crate) fn is_empty(&self) -> bool {
    25|  26.0k|        self.structural_mask == 0
    26|  26.0k|    }
 _RNvMNtNtNtNtCs29MhAWKTduB_8rsonpath14classification10structural6shared7mask_64INtB2_16StructuralsBlockRShE7get_idxCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-   29|  23.7k|    pub(crate) fn get_idx(&self) -> u32 {
-   30|  23.7k|        self.structural_mask.trailing_zeros()
-   31|  23.7k|    }
+   29|  23.8k|    pub(crate) fn get_idx(&self) -> u32 {
+   30|  23.8k|        self.structural_mask.trailing_zeros()
+   31|  23.8k|    }
 _RNvXs_NtNtNtNtCs29MhAWKTduB_8rsonpath14classification10structural6shared7mask_64INtB4_16StructuralsBlockRShENtNtNtNtCs6SNw0SRvItZ_4core4iter6traits8iterator8Iterator4nextCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-   38|  23.7k|    fn next(&mut self) -> Option<Structural> {
-   39|  23.7k|        let idx = self.get_idx() as usize;
-   40|  23.7k|        (idx < SIZE).then(|| {
+   38|  23.8k|    fn next(&mut self) -> Option<Structural> {
+   39|  23.8k|        let idx = self.get_idx() as usize;
+   40|  23.8k|        (idx < SIZE).then(|| {
    41|       |            let bit_mask = 1 << idx;
    42|       |
    43|       |            self.structural_mask ^= bit_mask;
@@ -2684,25 +2684,25 @@ _RNvXs_NtNtNtNtCs29MhAWKTduB_8rsonpath14classification10structural6shared7mask_6
    54|       |                _ => Structural::Closing(BracketType::Square, idx),
    55|       |            }
    56|       |        })
-   57|  23.7k|    }
+   57|  23.8k|    }
 _RNCNvXs_NtNtNtNtCs29MhAWKTduB_8rsonpath14classification10structural6shared7mask_64INtB6_16StructuralsBlockRShENtNtNtNtCs6SNw0SRvItZ_4core4iter6traits8iterator8Iterator4next0CscXExyV5GgSL_20fuzz_arbitrary_bytes:
-   40|  23.7k|        (idx < SIZE).then(|| {
-   41|  23.7k|            let bit_mask = 1 << idx;
+   40|  23.8k|        (idx < SIZE).then(|| {
+   41|  23.8k|            let bit_mask = 1 << idx;
    42|       |
-   43|  23.7k|            self.structural_mask ^= bit_mask;
+   43|  23.8k|            self.structural_mask ^= bit_mask;
    44|       |
    45|       |            // The last match being a catch-all *is important*.
    46|       |            // It has major performance implications, since the jump table generated here is a hot path for the engine.
    47|       |            // Changing this match must be accompanied with benchmark runs to make sure perf does not regress.
-   48|  23.7k|            match self.quote_classified.block[idx] {
-   49|  3.99k|                b':' => Structural::Colon(idx),
+   48|  23.8k|            match self.quote_classified.block[idx] {
+   49|  4.05k|                b':' => Structural::Colon(idx),
    50|  5.25k|                b'{' => Structural::Opening(BracketType::Curly, idx),
    51|  5.38k|                b'[' => Structural::Opening(BracketType::Square, idx),
    52|  6.60k|                b',' => Structural::Comma(idx),
    53|    323|                b'}' => Structural::Closing(BracketType::Curly, idx),
    54|  2.20k|                _ => Structural::Closing(BracketType::Square, idx),
    55|       |            }
-   56|  23.7k|        })
+   56|  23.8k|        })
 
 _RNvMNtNtNtNtCs29MhAWKTduB_8rsonpath14classification10structural6shared10vector_512NtB2_18BlockClassifier51213toggle_colonsCscXExyV5GgSL_20fuzz_arbitrary_bytes:
    85|  4.31k|    pub(crate) unsafe fn toggle_colons(&mut self) {
@@ -2713,24 +2713,24 @@ _RNvMNtNtNtNtCs29MhAWKTduB_8rsonpath14classification10structural6shared10vector_
    80|    261|        self.upper_nibble_mask = _mm512_xor_si512(self.upper_nibble_mask, commas_toggle_mask());
    81|    261|    }
 _RNvMNtNtNtNtCs29MhAWKTduB_8rsonpath14classification10structural6shared10vector_512NtB2_18BlockClassifier51214classify_blockCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-   98|  5.13k|    pub(crate) unsafe fn classify_block(&self, block: &[u8]) -> BlockClassification512 {
-   99|  5.13k|        let byte_vector = _mm512_loadu_si512(block.as_ptr().cast());
-  100|  5.13k|        let shifted_byte_vector = _mm512_srli_epi16::<4>(byte_vector);
-  101|  5.13k|        let upper_nibble_byte_vector = _mm512_and_si512(shifted_byte_vector, upper_nibble_zeroing_mask());
-  102|  5.13k|        let lower_nibble_lookup = _mm512_shuffle_epi8(lower_nibble_mask(), byte_vector);
-  103|  5.13k|        let upper_nibble_lookup = _mm512_shuffle_epi8(self.upper_nibble_mask, upper_nibble_byte_vector);
-  104|  5.13k|        let structural = _mm512_cmpeq_epi8_mask(lower_nibble_lookup, upper_nibble_lookup);
+   98|  5.09k|    pub(crate) unsafe fn classify_block(&self, block: &[u8]) -> BlockClassification512 {
+   99|  5.09k|        let byte_vector = _mm512_loadu_si512(block.as_ptr().cast());
+  100|  5.09k|        let shifted_byte_vector = _mm512_srli_epi16::<4>(byte_vector);
+  101|  5.09k|        let upper_nibble_byte_vector = _mm512_and_si512(shifted_byte_vector, upper_nibble_zeroing_mask());
+  102|  5.09k|        let lower_nibble_lookup = _mm512_shuffle_epi8(lower_nibble_mask(), byte_vector);
+  103|  5.09k|        let upper_nibble_lookup = _mm512_shuffle_epi8(self.upper_nibble_mask, upper_nibble_byte_vector);
+  104|  5.09k|        let structural = _mm512_cmpeq_epi8_mask(lower_nibble_lookup, upper_nibble_lookup);
   105|       |
-  106|  5.13k|        BlockClassification512 { structural }
-  107|  5.13k|    }
+  106|  5.09k|        BlockClassification512 { structural }
+  107|  5.09k|    }
 _RNvMNtNtNtNtCs29MhAWKTduB_8rsonpath14classification10structural6shared10vector_512NtB2_18BlockClassifier51224toggle_colons_and_commasCscXExyV5GgSL_20fuzz_arbitrary_bytes:
    91|    283|    pub(crate) unsafe fn toggle_colons_and_commas(&mut self) {
    92|    283|        self.upper_nibble_mask = _mm512_xor_si512(self.upper_nibble_mask, colons_and_commas_toggle_mask());
    93|    283|    }
 _RNvNtNtNtNtCs29MhAWKTduB_8rsonpath14classification10structural6shared10vector_51217lower_nibble_maskCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-   36|  5.13k|pub(crate) unsafe fn lower_nibble_mask() -> __m512i {
-   37|  5.13k|    _mm512_loadu_si512(LOWER_NIBBLE_MASK_ARRAY.as_ptr().cast())
-   38|  5.13k|}
+   36|  5.09k|pub(crate) unsafe fn lower_nibble_mask() -> __m512i {
+   37|  5.09k|    _mm512_loadu_si512(LOWER_NIBBLE_MASK_ARRAY.as_ptr().cast())
+   38|  5.09k|}
 _RNvNtNtNtNtCs29MhAWKTduB_8rsonpath14classification10structural6shared10vector_51218colons_toggle_maskCscXExyV5GgSL_20fuzz_arbitrary_bytes:
    54|  4.59k|pub(crate) unsafe fn colons_toggle_mask() -> __m512i {
    55|  4.59k|    _mm512_loadu_si512(COLON_TOGGLE_MASK_ARRAY.as_ptr().cast())
@@ -2740,9 +2740,9 @@ _RNvNtNtNtNtCs29MhAWKTduB_8rsonpath14classification10structural6shared10vector_5
    49|    544|    _mm512_loadu_si512(COMMAS_TOGGLE_MASK_ARRAY.as_ptr().cast())
    50|    544|}
 _RNvNtNtNtNtCs29MhAWKTduB_8rsonpath14classification10structural6shared10vector_51225upper_nibble_zeroing_maskCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-   30|  5.13k|pub(crate) unsafe fn upper_nibble_zeroing_mask() -> __m512i {
-   31|  5.13k|    _mm512_set1_epi8(0x0F)
-   32|  5.13k|}
+   30|  5.09k|pub(crate) unsafe fn upper_nibble_zeroing_mask() -> __m512i {
+   31|  5.09k|    _mm512_set1_epi8(0x0F)
+   32|  5.09k|}
 _RNvNtNtNtNtCs29MhAWKTduB_8rsonpath14classification10structural6shared10vector_51229colons_and_commas_toggle_maskCscXExyV5GgSL_20fuzz_arbitrary_bytes:
    60|    283|pub(crate) unsafe fn colons_and_commas_toggle_mask() -> __m512i {
    61|    283|    _mm512_or_si512(colons_toggle_mask(), commas_toggle_mask())
@@ -2858,8 +2858,8 @@ _RINvNvMs1_NtNtCs29MhAWKTduB_8rsonpath6engine4mainINtB8_8ExecutorpppE14run_on_su
   333|       |                    debug!("State = {:?}", eng.state);
   334|       |                    debug!("====================");
   335|       |
-  336|  23.7k|                    match event {
-  337|  3.99k|                        Structural::Colon(idx) => eng.handle_colon(classifier, idx)?,
+  336|  23.8k|                    match event {
+  337|  4.05k|                        Structural::Colon(idx) => eng.handle_colon(classifier, idx)?,
   338|  6.60k|                        Structural::Comma(idx) => eng.handle_comma(classifier, idx)?,
   339|  10.6k|                        Structural::Opening(b, idx) => eng.handle_opening(classifier, b, idx)?,
   340|  2.53k|                        Structural::Closing(_, idx) => {
@@ -2871,11 +2871,11 @@ _RINvNvMs1_NtNtCs29MhAWKTduB_8rsonpath6engine4mainINtB8_8ExecutorpppE14run_on_su
   346|       |                        }
   347|       |                    }
   348|       |                } else {
-  349|    337|                    break;
+  349|    336|                    break;
   350|       |                }
   351|       |            }
   352|       |
-  353|    361|            Ok(())
+  353|    360|            Ok(())
 _RINvXs0_NtNtCs29MhAWKTduB_8rsonpath6engine4mainNtB6_10MainEngineNtB8_6Engine7matchesNtNtNtBa_5input8borrowed13BorrowedBytesINtNtCshDtJu3Ru83O_5alloc3vec3VecNtNtBa_6result5MatchEECscXExyV5GgSL_20fuzz_arbitrary_bytes:
   189|    549|    fn matches<I, S>(&self, input: &I, sink: &mut S) -> Result<(), EngineError>
   190|    549|    where
@@ -2902,22 +2902,22 @@ _RNCNvMs1_NtNtCs29MhAWKTduB_8rsonpath6engine4mainINtB7_8ExecutorNtNtNtBb_5input8
 _RNCNvMs1_NtNtCs29MhAWKTduB_8rsonpath6engine4mainINtB7_8ExecutorNtNtNtBb_5input8borrowed13BorrowedBytesINtNtNtBb_6result5nodes13NodesRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB1H_5MatchEEINtNtNtBb_14classification4simd12ResolvedSimdNtNtNtB37_6quotes9avx512_6411ConstructorNtNtNtB37_10structural9avx512_6411ConstructorNtNtNtB37_5depth9avx512_6411ConstructorNtNtNtB37_6memmem9avx512_6411ConstructorKj1_EE14handle_opening0CscXExyV5GgSL_20fuzz_arbitrary_bytes:
   535|      3|            .map_err(|err| EngineError::DepthAboveLimit(idx, err))?;
 _RNvMs1_NtNtCs29MhAWKTduB_8rsonpath6engine4mainINtB5_8ExecutorNtNtNtB9_5input8borrowed13BorrowedBytesINtNtNtB9_6result5nodes13NodesRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB1F_5MatchEEINtNtNtB9_14classification4simd12ResolvedSimdNtNtNtB35_6quotes9avx512_6411ConstructorNtNtNtB35_10structural9avx512_6411ConstructorNtNtNtB35_5depth9avx512_6411ConstructorNtNtNtB35_6memmem9avx512_6411ConstructorKj1_EE12handle_colonCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-  361|  3.99k|    fn handle_colon(&mut self, classifier: &mut Classifier!(), idx: usize) -> Result<(), EngineError> {
+  361|  4.05k|    fn handle_colon(&mut self, classifier: &mut Classifier!(), idx: usize) -> Result<(), EngineError> {
   362|       |        debug!("Colon");
   363|       |
   364|       |        // Lookahead to see if the next character is an opening.
   365|       |        // If yes, the logic will be handled in handle_opening and we bail.
-  366|  3.99k|        if let Some((_, c)) = self.input.seek_non_whitespace_forward(idx + 1).e()? {
-  367|  3.95k|            if c == b'{' || c == b'[' {
-  368|    489|                return Ok(());
-  369|  3.46k|            }
-  370|     48|        }
+  366|  4.05k|        if let Some((_, c)) = self.input.seek_non_whitespace_forward(idx + 1).e()? {
+  367|  4.00k|            if c == b'{' || c == b'[' {
+  368|    532|                return Ok(());
+  369|  3.47k|            }
+  370|     49|        }
   371|       |
   372|       |        // Atomic values are only relevant if the automaton accepts.
   373|       |        // Look at accepting transitions and try to match them with the label.
-  374|  3.51k|        let mut any_matched = false;
+  374|  3.52k|        let mut any_matched = false;
   375|       |
-  376|  3.51k|        for (member_name, target) in self.automaton[self.state].member_transitions() {
+  376|  3.52k|        for (member_name, target) in self.automaton[self.state].member_transitions() {
   377|      0|            if self.automaton.is_accepting(*target) && self.is_match(idx, member_name.as_ref())? {
   378|      0|                self.record_match_detected_at(idx + 1, NodeType::Atomic)?;
   379|      0|                any_matched = true;
@@ -2925,15 +2925,15 @@ _RNvMs1_NtNtCs29MhAWKTduB_8rsonpath6engine4mainINtB5_8ExecutorNtNtNtB9_5input8bo
   381|      0|            }
   382|       |        }
   383|       |        // Alternatively, match consider the fallback transition if it accepts.
-  384|  3.51k|        let fallback_state = self.automaton[self.state].fallback_state();
-  385|  3.51k|        if !any_matched && self.automaton.is_accepting(fallback_state) {
-  386|  3.51k|            self.record_match_detected_at(idx + 1, NodeType::Atomic)?;
+  384|  3.52k|        let fallback_state = self.automaton[self.state].fallback_state();
+  385|  3.52k|        if !any_matched && self.automaton.is_accepting(fallback_state) {
+  386|  3.52k|            self.record_match_detected_at(idx + 1, NodeType::Atomic)?;
   387|      0|        }
   388|       |
   389|       |        // Tail skipping.
   390|       |        // If we are in a unitary state and have matched a transition, we can skip the rest of the subtree,
   391|       |        // since member names are unique.
-  392|  3.46k|        if any_matched && self.automaton.is_unitary(self.state) {
+  392|  3.47k|        if any_matched && self.automaton.is_unitary(self.state) {
   393|       |            // We need to look ahead for some bookkeeping.
   394|       |            // 1. If the next event is closing then there's no reason to spin up the skipping machinery,
   395|       |            //    since it would exit immediately anyway.
@@ -2953,10 +2953,10 @@ _RNvMs1_NtNtCs29MhAWKTduB_8rsonpath6engine4mainINtB5_8ExecutorNtNtNtB9_5input8bo
   409|       |            // Skipping stops at the closing character *and consumes it*. We still need the main loop to properly
   410|       |            // handle a closing, so we set the lookahead to the correct character.
   411|      0|            self.next_event = Some(Structural::Closing(bracket_type, stop_at));
-  412|  3.46k|        }
+  412|  3.47k|        }
   413|       |
-  414|  3.46k|        Ok(())
-  415|  3.99k|    }
+  414|  3.47k|        Ok(())
+  415|  4.05k|    }
 _RNvMs1_NtNtCs29MhAWKTduB_8rsonpath6engine4mainINtB5_8ExecutorNtNtNtB9_5input8borrowed13BorrowedBytesINtNtNtB9_6result5nodes13NodesRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB1F_5MatchEEINtNtNtB9_14classification4simd12ResolvedSimdNtNtNtB35_6quotes9avx512_6411ConstructorNtNtNtB35_10structural9avx512_6411ConstructorNtNtNtB35_5depth9avx512_6411ConstructorNtNtNtB35_6memmem9avx512_6411ConstructorKj1_EE12handle_commaCscXExyV5GgSL_20fuzz_arbitrary_bytes:
   421|  6.60k|    fn handle_comma(&mut self, classifier: &mut Classifier!(), idx: usize) -> Result<(), EngineError> {
   422|       |        debug!("Comma");
@@ -3015,7 +3015,7 @@ _RNvMs1_NtNtCs29MhAWKTduB_8rsonpath6engine4mainINtB5_8ExecutorNtNtNtB9_5input8bo
   302|       |
   303|    549|        self.run_on_subtree(&mut classifier)?;
   304|       |
-  305|    361|        self.verify_subtree_closed()
+  305|    360|        self.verify_subtree_closed()
   306|    549|    }
 _RNvMs1_NtNtCs29MhAWKTduB_8rsonpath6engine4mainINtB5_8ExecutorNtNtNtB9_5input8borrowed13BorrowedBytesINtNtNtB9_6result5nodes13NodesRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB1F_5MatchEEINtNtNtB9_14classification4simd12ResolvedSimdNtNtNtB35_6quotes9avx512_6411ConstructorNtNtNtB35_10structural9avx512_6411ConstructorNtNtNtB35_5depth9avx512_6411ConstructorNtNtNtB35_6memmem9avx512_6411ConstructorKj1_EE13transition_toCscXExyV5GgSL_20fuzz_arbitrary_bytes:
   644|  10.0k|    fn transition_to(&mut self, target: State, opening: BracketType) {
@@ -3265,29 +3265,29 @@ _RNvMs1_NtNtCs29MhAWKTduB_8rsonpath6engine4mainINtB5_8ExecutorNtNtNtB9_5input8bo
   676|       |        }
   677|  5.78k|    }
 _RNvMs1_NtNtCs29MhAWKTduB_8rsonpath6engine4mainINtB5_8ExecutorNtNtNtB9_5input8borrowed13BorrowedBytesINtNtNtB9_6result5nodes13NodesRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB1F_5MatchEEINtNtNtB9_14classification4simd12ResolvedSimdNtNtNtB35_6quotes9avx512_6411ConstructorNtNtNtB35_10structural9avx512_6411ConstructorNtNtNtB35_5depth9avx512_6411ConstructorNtNtNtB35_6memmem9avx512_6411ConstructorKj1_EE21verify_subtree_closedCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-  720|    361|    fn verify_subtree_closed(&self) -> Result<(), EngineError> {
-  721|    361|        if self.depth != Depth::ZERO {
-  722|    334|            Err(EngineError::MissingClosingCharacter())
+  720|    360|    fn verify_subtree_closed(&self) -> Result<(), EngineError> {
+  721|    360|        if self.depth != Depth::ZERO {
+  722|    333|            Err(EngineError::MissingClosingCharacter())
   723|       |        } else {
   724|     27|            Ok(())
   725|       |        }
-  726|    361|    }
+  726|    360|    }
 _RNvMs1_NtNtCs29MhAWKTduB_8rsonpath6engine4mainINtB5_8ExecutorNtNtNtB9_5input8borrowed13BorrowedBytesINtNtNtB9_6result5nodes13NodesRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB1F_5MatchEEINtNtNtB9_14classification4simd12ResolvedSimdNtNtNtB35_6quotes9avx512_6411ConstructorNtNtNtB35_10structural9avx512_6411ConstructorNtNtNtB35_5depth9avx512_6411ConstructorNtNtNtB35_6memmem9avx512_6411ConstructorKj1_EE24record_match_detected_atCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-  703|  20.2k|    fn record_match_detected_at(&self, start_idx: usize, ty: NodeType) -> Result<(), EngineError> {
+  703|  20.3k|    fn record_match_detected_at(&self, start_idx: usize, ty: NodeType) -> Result<(), EngineError> {
   704|       |        debug!("Reporting result somewhere after {start_idx} with node type {ty:?}");
   705|       |
-  706|  20.2k|        let index = match ty {
+  706|  20.3k|        let index = match ty {
   707|  4.96k|            NodeType::Complex(BracketType::Curly) => self.input.seek_forward(start_idx, [b'{']).e()?,
   708|  5.12k|            NodeType::Complex(BracketType::Square) => self.input.seek_forward(start_idx, [b'[']).e()?,
-  709|  10.1k|            NodeType::Atomic => self.input.seek_non_whitespace_forward(start_idx).e()?,
+  709|  10.2k|            NodeType::Atomic => self.input.seek_non_whitespace_forward(start_idx).e()?,
   710|       |        }
-  711|  20.2k|        .map(|x| x.0);
+  711|  20.3k|        .map(|x| x.0);
   712|       |
-  713|  20.2k|        match index {
+  713|  20.3k|        match index {
   714|  20.1k|            Some(idx) => self.recorder.record_match(idx, self.depth, ty.into()),
-  715|    183|            None => Err(EngineError::MissingItem()),
+  715|    184|            None => Err(EngineError::MissingItem()),
   716|       |        }
-  717|  20.2k|    }
+  717|  20.3k|    }
 _RNvMs1_NtNtCs29MhAWKTduB_8rsonpath6engine4mainINtB5_8ExecutorNtNtNtB9_5input8borrowed13BorrowedBytesINtNtNtB9_6result5nodes13NodesRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB1F_5MatchEEINtNtNtB9_14classification4simd12ResolvedSimdNtNtNtB35_6quotes9avx512_6411ConstructorNtNtNtB35_10structural9avx512_6411ConstructorNtNtNtB35_5depth9avx512_6411ConstructorNtNtNtB35_6memmem9avx512_6411ConstructorKj1_EE3runCscXExyV5GgSL_20fuzz_arbitrary_bytes:
   283|    549|    fn run(mut self) -> Result<(), EngineError> {
   284|       |        // First we check if head-skipping is possible for a given query automaton.
@@ -3338,32 +3338,32 @@ _RNvMNtNtCs29MhAWKTduB_8rsonpath6engine13tail_skippingINtB2_8TailSkipINtNtNtB6_5
    32|    549|        }
    33|    549|    }
 _RNvXs0_NtNtCs29MhAWKTduB_8rsonpath6engine13tail_skippingINtB5_8TailSkipINtNtNtB9_5input8borrowed26BorrowedBytesBlockIteratorNtNtB1c_7padding19TwoSidesPaddedInputINtNtNtB9_6result5nodes13NodesRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB2E_5MatchEEKj40_EINtNtNtNtB9_14classification6quotes9avx512_6423Avx512QuoteClassifier64B17_EINtNtNtB4c_10structural9avx512_6418Avx512Classifier64B17_B45_EINtNtB4c_4simd12ResolvedSimdNtB48_11ConstructorNtB5l_11ConstructorNtNtNtB4c_5depth9avx512_6411ConstructorNtNtNtB4c_6memmem9avx512_6411ConstructorKj1_EKB40_ENtNtNtCs6SNw0SRvItZ_4core3ops5deref8DerefMut9deref_mutCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-  141|  42.6k|    fn deref_mut(&mut self) -> &mut Self::Target {
-  142|  42.6k|        self.classifier
-  143|  42.6k|            .as_mut()
-  144|  42.6k|            .expect("tail skip must always hold a classifier")
-  145|  42.6k|    }
+  141|  42.7k|    fn deref_mut(&mut self) -> &mut Self::Target {
+  142|  42.7k|        self.classifier
+  143|  42.7k|            .as_mut()
+  144|  42.7k|            .expect("tail skip must always hold a classifier")
+  145|  42.7k|    }
 
 _RINvNtCs29MhAWKTduB_8rsonpath5input8align_toKj80_ECscXExyV5GgSL_20fuzz_arbitrary_bytes:
   225|    549|fn align_to<const N: usize>(bytes: &[u8]) -> (&[u8], &[u8], &[u8]) {
   226|    549|    let ptr = bytes.as_ptr();
   227|    549|    let offset = ptr.align_offset(N);
   228|    549|    if offset > bytes.len() {
-  229|    302|        (bytes, &[], &[])
+  229|    291|        (bytes, &[], &[])
   230|       |    } else {
-  231|    247|        let (left, rest) = bytes.split_at(offset);
-  232|    247|        let middle_len = (rest.len() / N) * N;
-  233|    247|        let (middle, right) = rest.split_at(middle_len);
+  231|    258|        let (left, rest) = bytes.split_at(offset);
+  232|    258|        let middle_len = (rest.len() / N) * N;
+  233|    258|        let (middle, right) = rest.split_at(middle_len);
   234|       |
-  235|    247|        (left, middle, right)
+  235|    258|        (left, middle, right)
   236|       |    }
   237|    549|}
 
 _RNvXs3_NtNtCs29MhAWKTduB_8rsonpath5input8borrowedINtB5_26BorrowedBytesBlockIteratorNtNtB7_7padding19TwoSidesPaddedInputINtNtNtB9_6result5nodes13NodesRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB1Y_5MatchEEKj40_EINtB7_18InputBlockIteratorKB3k_E10get_offsetCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-  291|  26.4k|    fn get_offset(&self) -> usize {
+  291|  26.5k|    fn get_offset(&self) -> usize {
   292|       |        debug!("getting input iter {}", self.idx);
-  293|  26.4k|        self.idx
-  294|  26.4k|    }
+  293|  26.5k|        self.idx
+  294|  26.5k|    }
 _RNvMNtNtCs29MhAWKTduB_8rsonpath5input8borrowedNtB2_13BorrowedBytes3new:
    44|    549|    pub fn new(bytes: &'a [u8]) -> Self {
    45|    549|        let (first, middle, last) = align_to::<MAX_BLOCK_SIZE>(bytes);
@@ -3390,19 +3390,19 @@ _RINvXs2_NtNtCs29MhAWKTduB_8rsonpath5input8borrowedNtB6_13BorrowedBytesNtB8_5Inp
   129|    549|        }
   130|    549|    }
 _RNvXs3_NtNtCs29MhAWKTduB_8rsonpath5input8borrowedINtB5_26BorrowedBytesBlockIteratorNtNtB7_7padding19TwoSidesPaddedInputINtNtNtB9_6result5nodes13NodesRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB1Y_5MatchEEKj40_EINtB7_18InputBlockIteratorKB3k_E4nextCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-  250|  2.84k|    fn next(&mut self) -> Result<Option<Self::Block>, Self::Error> {
+  250|  2.82k|    fn next(&mut self) -> Result<Option<Self::Block>, Self::Error> {
   251|       |        debug!("next!");
-  252|  2.84k|        return if self.idx >= MAX_BLOCK_SIZE && self.idx < self.input.middle().len() + MAX_BLOCK_SIZE {
-  253|    672|            let start = self.idx - MAX_BLOCK_SIZE;
+  252|  2.82k|        return if self.idx >= MAX_BLOCK_SIZE && self.idx < self.input.middle().len() + MAX_BLOCK_SIZE {
+  253|    639|            let start = self.idx - MAX_BLOCK_SIZE;
   254|       |            // SAFETY: Bounds check above.
   255|       |            // self.idx >= MBS => start >= 0, and self.idx < middle.len + MBS => self.idx < middle.len
   256|       |            // By construction, middle has length divisible by N.
-  257|    672|            let block = unsafe { self.input.middle().get_unchecked(start..start + N) };
-  258|    672|            self.recorder.record_block_start(block);
-  259|    672|            self.idx += N;
-  260|    672|            Ok(Some(block))
+  257|    639|            let block = unsafe { self.input.middle().get_unchecked(start..start + N) };
+  258|    639|            self.recorder.record_block_start(block);
+  259|    639|            self.idx += N;
+  260|    639|            Ok(Some(block))
   261|       |        } else {
-  262|  2.17k|            Ok(cold_path(self))
+  262|  2.18k|            Ok(cold_path(self))
   263|       |        };
   264|       |
   265|       |        #[cold]
@@ -3421,24 +3421,24 @@ _RNvXs3_NtNtCs29MhAWKTduB_8rsonpath5input8borrowedINtB5_26BorrowedBytesBlockIter
   278|       |
   279|       |            block
   280|       |        }
-  281|  2.84k|    }
+  281|  2.82k|    }
 _RNvXs2_NtNtCs29MhAWKTduB_8rsonpath5input8borrowedNtB5_13BorrowedBytesNtB7_5Input19leading_padding_len:
   104|    549|    fn leading_padding_len(&self) -> usize {
   105|    549|        self.first_block.padding_len()
   106|    549|    }
 _RNvXs2_NtNtCs29MhAWKTduB_8rsonpath5input8borrowedNtB5_13BorrowedBytesNtB7_5Input27seek_non_whitespace_forwardCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-  178|  25.4k|    fn seek_non_whitespace_forward(&self, from: usize) -> Result<Option<(usize, u8)>, Infallible> {
+  178|  25.5k|    fn seek_non_whitespace_forward(&self, from: usize) -> Result<Option<(usize, u8)>, Infallible> {
   179|       |        return Ok(
   180|       |            // The hot path is when we start and end within the middle section.
   181|       |            // We use the regular slice path for that scenario, and fall back to the very expensive
   182|       |            // TwoSidesPaddedInput with all bells and whistles only when that doesn't work.
-  183|  25.4k|            if from >= MAX_BLOCK_SIZE && from < self.middle_bytes.len() + MAX_BLOCK_SIZE {
-  184|  13.1k|                match self.middle_bytes.seek_non_whitespace_forward(from - MAX_BLOCK_SIZE) {
-  185|  13.1k|                    Some((x, y)) => Some((x + MAX_BLOCK_SIZE, y)),
-  186|     48|                    None => handle_last(&self.last_block, MAX_BLOCK_SIZE + self.middle_bytes.len()),
+  183|  25.5k|            if from >= MAX_BLOCK_SIZE && from < self.middle_bytes.len() + MAX_BLOCK_SIZE {
+  184|  13.3k|                match self.middle_bytes.seek_non_whitespace_forward(from - MAX_BLOCK_SIZE) {
+  185|  13.2k|                    Some((x, y)) => Some((x + MAX_BLOCK_SIZE, y)),
+  186|     44|                    None => handle_last(&self.last_block, MAX_BLOCK_SIZE + self.middle_bytes.len()),
   187|       |                }
   188|       |            } else {
-  189|  12.3k|                self.as_padded_input().seek_non_whitespace_forward(from)
+  189|  12.2k|                self.as_padded_input().seek_non_whitespace_forward(from)
   190|       |            },
   191|       |        );
   192|       |
@@ -3450,16 +3450,16 @@ _RNvXs2_NtNtCs29MhAWKTduB_8rsonpath5input8borrowedNtB5_13BorrowedBytesNtB7_5Inpu
   198|       |                .seek_non_whitespace_forward(0)
   199|       |                .map(|(x, y)| (x + offset, y))
   200|       |        }
-  201|  25.4k|    }
+  201|  25.5k|    }
 _RNvXs2_NtNtCs29MhAWKTduB_8rsonpath5input8borrowedNtB5_13BorrowedBytesNtB7_5Input28seek_non_whitespace_backwardCscXExyV5GgSL_20fuzz_arbitrary_bytes:
   204|  5.23k|    fn seek_non_whitespace_backward(&self, from: usize) -> Option<(usize, u8)> {
   205|  5.23k|        return if from >= MAX_BLOCK_SIZE && from < self.middle_bytes.len() + MAX_BLOCK_SIZE {
-  206|  1.97k|            match self.middle_bytes.seek_non_whitespace_backward(from - MAX_BLOCK_SIZE) {
-  207|  1.96k|                Some((x, y)) => Some((x + MAX_BLOCK_SIZE, y)),
-  208|      7|                None => handle_first(&self.first_block),
+  206|  1.98k|            match self.middle_bytes.seek_non_whitespace_backward(from - MAX_BLOCK_SIZE) {
+  207|  1.98k|                Some((x, y)) => Some((x + MAX_BLOCK_SIZE, y)),
+  208|      4|                None => handle_first(&self.first_block),
   209|       |            }
   210|       |        } else {
-  211|  3.26k|            self.as_padded_input().seek_non_whitespace_backward(from)
+  211|  3.25k|            self.as_padded_input().seek_non_whitespace_backward(from)
   212|       |        };
   213|       |
   214|       |        #[cold]
@@ -3469,21 +3469,21 @@ _RNvXs2_NtNtCs29MhAWKTduB_8rsonpath5input8borrowedNtB5_13BorrowedBytesNtB7_5Inpu
   218|       |        }
   219|  5.23k|    }
 _RINvNvXs3_NtNtCs29MhAWKTduB_8rsonpath5input8borrowedINtB8_26BorrowedBytesBlockIteratorNtNtBa_7padding19TwoSidesPaddedInputpKpEINtBa_18InputBlockIteratorKpE4next9cold_pathINtNtNtBc_6result5nodes13NodesRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB2N_5MatchEEKj40_ECscXExyV5GgSL_20fuzz_arbitrary_bytes:
-  266|  2.17k|        fn cold_path<'a, 'r, R, const N: usize>(
-  267|  2.17k|            iter: &mut BorrowedBytesBlockIterator<'r, TwoSidesPaddedInput<'a>, R, N>,
-  268|  2.17k|        ) -> Option<&'a [u8]>
-  269|  2.17k|        where
-  270|  2.17k|            R: InputRecorder<&'a [u8]>,
+  266|  2.18k|        fn cold_path<'a, 'r, R, const N: usize>(
+  267|  2.18k|            iter: &mut BorrowedBytesBlockIterator<'r, TwoSidesPaddedInput<'a>, R, N>,
+  268|  2.18k|        ) -> Option<&'a [u8]>
+  269|  2.18k|        where
+  270|  2.18k|            R: InputRecorder<&'a [u8]>,
   271|       |        {
-  272|  2.17k|            let block = iter.input.try_slice(iter.idx, N);
+  272|  2.18k|            let block = iter.input.try_slice(iter.idx, N);
   273|       |
-  274|  2.17k|            if let Some(b) = block {
-  275|  1.83k|                iter.recorder.record_block_start(b);
-  276|  1.83k|                iter.idx += N;
-  277|  1.83k|            }
+  274|  2.18k|            if let Some(b) = block {
+  275|  1.85k|                iter.recorder.record_block_start(b);
+  276|  1.85k|                iter.idx += N;
+  277|  1.85k|            }
   278|       |
-  279|  2.17k|            block
-  280|  2.17k|        }
+  279|  2.18k|            block
+  280|  2.18k|        }
 _RINvXs2_NtNtCs29MhAWKTduB_8rsonpath5input8borrowedNtB6_13BorrowedBytesNtB8_5Input12seek_forwardKj1_ECscXExyV5GgSL_20fuzz_arbitrary_bytes:
   151|  10.0k|    fn seek_forward<const N: usize>(&self, from: usize, needles: [u8; N]) -> Result<Option<(usize, u8)>, Infallible> {
   152|       |        return Ok(
@@ -3493,7 +3493,7 @@ _RINvXs2_NtNtCs29MhAWKTduB_8rsonpath5input8borrowedNtB6_13BorrowedBytesNtB8_5Inp
   156|      0|                    None => handle_last(&self.last_block, MAX_BLOCK_SIZE + self.middle_bytes.len(), needles),
   157|       |                }
   158|       |            } else {
-  159|  6.26k|                self.as_padded_input().seek_forward(from, needles)
+  159|  6.27k|                self.as_padded_input().seek_forward(from, needles)
   160|       |            },
   161|       |        );
   162|       |
@@ -3511,92 +3511,92 @@ _RINvXs2_NtNtCs29MhAWKTduB_8rsonpath5input8borrowedNtB6_13BorrowedBytesNtB8_5Inp
   174|       |        }
   175|  10.0k|    }
 _RNvMNtNtCs29MhAWKTduB_8rsonpath5input8borrowedNtB2_13BorrowedBytes15as_padded_input:
-   56|  21.8k|    pub(super) fn as_padded_input(&self) -> TwoSidesPaddedInput<'_> {
-   57|  21.8k|        TwoSidesPaddedInput::new(&self.first_block, self.middle_bytes, &self.last_block)
-   58|  21.8k|    }
+   56|  21.7k|    pub(super) fn as_padded_input(&self) -> TwoSidesPaddedInput<'_> {
+   57|  21.7k|        TwoSidesPaddedInput::new(&self.first_block, self.middle_bytes, &self.last_block)
+   58|  21.7k|    }
 _RNvNvXs2_NtNtCs29MhAWKTduB_8rsonpath5input8borrowedNtB7_13BorrowedBytesNtB9_5Input27seek_non_whitespace_forward11handle_last:
-  195|     48|        fn handle_last(last_block: &PaddedBlock, offset: usize) -> Option<(usize, u8)> {
-  196|     48|            last_block
-  197|     48|                .bytes()
-  198|     48|                .seek_non_whitespace_forward(0)
-  199|     48|                .map(|(x, y)| (x + offset, y))
-  200|     48|        }
+  195|     44|        fn handle_last(last_block: &PaddedBlock, offset: usize) -> Option<(usize, u8)> {
+  196|     44|            last_block
+  197|     44|                .bytes()
+  198|     44|                .seek_non_whitespace_forward(0)
+  199|     44|                .map(|(x, y)| (x + offset, y))
+  200|     44|        }
 _RNvNvXs2_NtNtCs29MhAWKTduB_8rsonpath5input8borrowedNtB7_13BorrowedBytesNtB9_5Input28seek_non_whitespace_backward12handle_first:
-  216|      7|        fn handle_first(first_block: &PaddedBlock) -> Option<(usize, u8)> {
-  217|      7|            first_block.bytes().seek_non_whitespace_backward(first_block.len() - 1)
-  218|      7|        }
+  216|      4|        fn handle_first(first_block: &PaddedBlock) -> Option<(usize, u8)> {
+  217|      4|            first_block.bytes().seek_non_whitespace_backward(first_block.len() - 1)
+  218|      4|        }
 _RNCNvNvXs2_NtNtCs29MhAWKTduB_8rsonpath5input8borrowedNtB9_13BorrowedBytesNtBb_5Input27seek_non_whitespace_forward11handle_last0Bd_:
-  199|     20|                .map(|(x, y)| (x + offset, y))
+  199|     18|                .map(|(x, y)| (x + offset, y))
 
 _RNvXNtNtCs29MhAWKTduB_8rsonpath5input5errorINtNtCs6SNw0SRvItZ_4core6result6ResultINtNtBK_6option6OptionRShENtB2_10InfallibleEINtB2_21InputErrorConvertibleB1h_E1eCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-   50|  2.84k|    fn e(self) -> Result<T, InputError> {
-   51|  2.84k|        self.map_err(std::convert::Into::into)
-   52|  2.84k|    }
+   50|  2.82k|    fn e(self) -> Result<T, InputError> {
+   51|  2.82k|        self.map_err(std::convert::Into::into)
+   52|  2.82k|    }
 _RNvXNtNtCs29MhAWKTduB_8rsonpath5input5errorINtNtCs6SNw0SRvItZ_4core6result6ResultINtNtBK_6option6OptionTjhEENtB2_10InfallibleEINtB2_21InputErrorConvertibleB1h_E1eCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-   50|  35.5k|    fn e(self) -> Result<T, InputError> {
-   51|  35.5k|        self.map_err(std::convert::Into::into)
-   52|  35.5k|    }
+   50|  35.6k|    fn e(self) -> Result<T, InputError> {
+   51|  35.6k|        self.map_err(std::convert::Into::into)
+   52|  35.6k|    }
 
 _RNvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB5_19TwoSidesPaddedInput6middle:
-  317|  2.42k|    pub(super) fn middle(&self) -> &'a [u8] {
-  318|  2.42k|        self.middle
-  319|  2.42k|    }
+  317|  2.36k|    pub(super) fn middle(&self) -> &'a [u8] {
+  318|  2.36k|        self.middle
+  319|  2.36k|    }
 _RINvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB6_19TwoSidesPaddedInput22seek_forward_from_lastKj1_ECscXExyV5GgSL_20fuzz_arbitrary_bytes:
-  387|  3.33k|    fn seek_forward_from_last<const N: usize>(&self, from: usize, needles: [u8; N]) -> Option<(usize, u8)> {
-  388|  3.33k|        assert!(N > 0, "cannot seek 0 needles");
-  389|  3.33k|        debug_assert!(
+  387|  3.40k|    fn seek_forward_from_last<const N: usize>(&self, from: usize, needles: [u8; N]) -> Option<(usize, u8)> {
+  388|  3.40k|        assert!(N > 0, "cannot seek 0 needles");
+  389|  3.40k|        debug_assert!(
   390|      0|            from >= self.middle.len() + MAX_BLOCK_SIZE,
   391|      0|            "from is before the last block"
   392|       |        );
-  393|  3.33k|        let bytes = &self.last_block.bytes;
+  393|  3.40k|        let bytes = &self.last_block.bytes;
   394|       |
-  395|  3.33k|        seek_forward_impl(bytes, from - self.middle.len() - MAX_BLOCK_SIZE, needles)
-  396|  3.33k|            .map(|(x, y)| (x + self.middle.len() + MAX_BLOCK_SIZE, y))
-  397|  3.33k|    }
+  395|  3.40k|        seek_forward_impl(bytes, from - self.middle.len() - MAX_BLOCK_SIZE, needles)
+  396|  3.40k|            .map(|(x, y)| (x + self.middle.len() + MAX_BLOCK_SIZE, y))
+  397|  3.40k|    }
 _RINvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB6_19TwoSidesPaddedInput23seek_forward_from_firstKj1_ECscXExyV5GgSL_20fuzz_arbitrary_bytes:
-  359|  2.93k|    fn seek_forward_from_first<const N: usize>(&self, from: usize, needles: [u8; N]) -> Option<(usize, u8)> {
-  360|  2.93k|        assert!(N > 0, "cannot seek 0 needles");
-  361|  2.93k|        debug_assert!(from < MAX_BLOCK_SIZE, "from is already outside of first");
-  362|  2.93k|        let bytes = &self.first_block.bytes;
+  359|  2.87k|    fn seek_forward_from_first<const N: usize>(&self, from: usize, needles: [u8; N]) -> Option<(usize, u8)> {
+  360|  2.87k|        assert!(N > 0, "cannot seek 0 needles");
+  361|  2.87k|        debug_assert!(from < MAX_BLOCK_SIZE, "from is already outside of first");
+  362|  2.87k|        let bytes = &self.first_block.bytes;
   363|       |
-  364|  2.93k|        seek_forward_impl(bytes, from, needles).or_else(|| {
+  364|  2.87k|        seek_forward_impl(bytes, from, needles).or_else(|| {
   365|       |            if self.middle.is_empty() {
   366|       |                self.seek_forward_from_last(bytes.len(), needles)
   367|       |            } else {
   368|       |                self.seek_forward_from_middle(bytes.len(), needles)
   369|       |            }
   370|       |        })
-  371|  2.93k|    }
+  371|  2.87k|    }
 _RINvNtNtCs29MhAWKTduB_8rsonpath5input7padding17seek_forward_implKj1_ECscXExyV5GgSL_20fuzz_arbitrary_bytes:
-  569|  6.26k|fn seek_forward_impl<const N: usize>(bytes: &[u8], from: usize, needles: [u8; N]) -> Option<(usize, u8)> {
-  570|  6.26k|    let mut idx = from;
-  571|  6.26k|    if idx >= bytes.len() {
+  569|  6.27k|fn seek_forward_impl<const N: usize>(bytes: &[u8], from: usize, needles: [u8; N]) -> Option<(usize, u8)> {
+  570|  6.27k|    let mut idx = from;
+  571|  6.27k|    if idx >= bytes.len() {
   572|      0|        return None;
-  573|  6.26k|    }
+  573|  6.27k|    }
   574|       |
   575|       |    loop {
-  576|  6.26k|        let b = bytes[idx];
-  577|  6.26k|        if needles.contains(&b) {
-  578|  6.26k|            return Some((idx, b));
+  576|  6.27k|        let b = bytes[idx];
+  577|  6.27k|        if needles.contains(&b) {
+  578|  6.27k|            return Some((idx, b));
   579|      0|        }
   580|      0|        idx += 1;
   581|      0|        if idx == bytes.len() {
   582|      0|            return None;
   583|      0|        }
   584|       |    }
-  585|  6.26k|}
+  585|  6.27k|}
 _RINvXs0_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB6_19TwoSidesPaddedInputNtB8_13SliceSeekable12seek_forwardKj1_ECscXExyV5GgSL_20fuzz_arbitrary_bytes:
-  129|  6.26k|    fn seek_forward<const N: usize>(&self, from: usize, needles: [u8; N]) -> Option<(usize, u8)> {
-  130|  6.26k|        if from < MAX_BLOCK_SIZE {
-  131|  2.93k|            self.seek_forward_from_first(from, needles)
-  132|  3.33k|        } else if from < self.middle.len() + MAX_BLOCK_SIZE {
+  129|  6.27k|    fn seek_forward<const N: usize>(&self, from: usize, needles: [u8; N]) -> Option<(usize, u8)> {
+  130|  6.27k|        if from < MAX_BLOCK_SIZE {
+  131|  2.87k|            self.seek_forward_from_first(from, needles)
+  132|  3.40k|        } else if from < self.middle.len() + MAX_BLOCK_SIZE {
   133|      0|            self.seek_forward_from_middle(from, needles)
   134|       |        } else {
-  135|  3.33k|            self.seek_forward_from_last(from, needles)
+  135|  3.40k|            self.seek_forward_from_last(from, needles)
   136|       |        }
-  137|  6.26k|    }
+  137|  6.27k|    }
 _RNCINvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB8_19TwoSidesPaddedInput22seek_forward_from_lastKj1_E0CscXExyV5GgSL_20fuzz_arbitrary_bytes:
-  396|  3.33k|            .map(|(x, y)| (x + self.middle.len() + MAX_BLOCK_SIZE, y))
+  396|  3.40k|            .map(|(x, y)| (x + self.middle.len() + MAX_BLOCK_SIZE, y))
 _RNvMNtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB2_11PaddedBlock11padding_len:
    29|    549|    pub(super) fn padding_len(&self) -> usize {
    30|    549|        self.padding_len
@@ -3628,13 +3628,13 @@ _RNvMNtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB2_11PaddedBlock15pad_first_bloc
    47|    549|        }
    48|    549|    }
 _RNvMNtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB2_11PaddedBlock3len:
-   25|      7|    pub(super) const fn len(&self) -> usize {
-   26|      7|        MAX_BLOCK_SIZE
-   27|      7|    }
+   25|      4|    pub(super) const fn len(&self) -> usize {
+   26|      4|        MAX_BLOCK_SIZE
+   27|      4|    }
 _RNvMNtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB2_11PaddedBlock5bytes:
-   33|     55|    pub(super) fn bytes(&self) -> &[u8] {
-   34|     55|        &self.bytes
-   35|     55|    }
+   33|     48|    pub(super) fn bytes(&self) -> &[u8] {
+   34|     48|        &self.bytes
+   35|     48|    }
 _RNvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB5_19TwoSidesPaddedInput10slice_last:
   495|  1.08k|    fn slice_last(&self, start: usize, len: usize) -> Option<&'a [u8]> {
   496|  1.08k|        let start = start - self.middle.len() - MAX_BLOCK_SIZE;
@@ -3645,100 +3645,100 @@ _RNvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB5_19TwoSidesPaddedInput11sli
   487|  1.09k|        &self.first_block.bytes[start..start + len]
   488|  1.09k|    }
 _RNvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB5_19TwoSidesPaddedInput37seek_non_whitespace_forward_from_last:
-  425|  6.79k|    fn seek_non_whitespace_forward_from_last(&self, from: usize) -> Option<(usize, u8)> {
-  426|  6.79k|        debug_assert!(
+  425|  6.40k|    fn seek_non_whitespace_forward_from_last(&self, from: usize) -> Option<(usize, u8)> {
+  426|  6.40k|        debug_assert!(
   427|      0|            from >= self.middle.len() + MAX_BLOCK_SIZE,
   428|      0|            "from is before the last block"
   429|       |        );
-  430|  6.79k|        let bytes = &self.last_block.bytes;
+  430|  6.40k|        let bytes = &self.last_block.bytes;
   431|       |
-  432|  6.79k|        seek_non_whitespace_forward_impl(bytes, from - self.middle.len() - MAX_BLOCK_SIZE)
-  433|  6.79k|            .map(|(x, y)| (x + self.middle.len() + MAX_BLOCK_SIZE, y))
-  434|  6.79k|    }
+  432|  6.40k|        seek_non_whitespace_forward_impl(bytes, from - self.middle.len() - MAX_BLOCK_SIZE)
+  433|  6.40k|            .map(|(x, y)| (x + self.middle.len() + MAX_BLOCK_SIZE, y))
+  434|  6.40k|    }
 _RNvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB5_19TwoSidesPaddedInput38seek_non_whitespace_backward_from_last:
-  456|  1.62k|    fn seek_non_whitespace_backward_from_last(&self, from: usize) -> Option<(usize, u8)> {
-  457|  1.62k|        debug_assert!(
+  456|  1.76k|    fn seek_non_whitespace_backward_from_last(&self, from: usize) -> Option<(usize, u8)> {
+  457|  1.76k|        debug_assert!(
   458|      0|            from >= self.middle.len() + MAX_BLOCK_SIZE,
   459|      0|            "from is before the last block"
   460|       |        );
-  461|  1.62k|        let bytes = &self.last_block.bytes;
+  461|  1.76k|        let bytes = &self.last_block.bytes;
   462|       |
-  463|  1.62k|        seek_non_whitespace_backward_impl(bytes, from - self.middle.len() - MAX_BLOCK_SIZE)
-  464|  1.62k|            .map(|(x, y)| (x + self.middle.len() + MAX_BLOCK_SIZE, y))
-  465|  1.62k|            .or_else(|| {
+  463|  1.76k|        seek_non_whitespace_backward_impl(bytes, from - self.middle.len() - MAX_BLOCK_SIZE)
+  464|  1.76k|            .map(|(x, y)| (x + self.middle.len() + MAX_BLOCK_SIZE, y))
+  465|  1.76k|            .or_else(|| {
   466|       |                if self.middle.is_empty() {
   467|       |                    self.seek_non_whitespace_backward_from_first(MAX_BLOCK_SIZE - 1)
   468|       |                } else {
   469|       |                    self.seek_non_whitespace_backward_from_middle(self.middle.len() + MAX_BLOCK_SIZE - 1)
   470|       |                }
   471|       |            })
-  472|  1.62k|    }
+  472|  1.76k|    }
 _RNvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB5_19TwoSidesPaddedInput38seek_non_whitespace_forward_from_first:
-  399|  5.65k|    fn seek_non_whitespace_forward_from_first(&self, from: usize) -> Option<(usize, u8)> {
-  400|  5.65k|        debug_assert!(from < MAX_BLOCK_SIZE, "from is already outside of first");
-  401|  5.65k|        let bytes = &self.first_block.bytes;
+  399|  5.97k|    fn seek_non_whitespace_forward_from_first(&self, from: usize) -> Option<(usize, u8)> {
+  400|  5.97k|        debug_assert!(from < MAX_BLOCK_SIZE, "from is already outside of first");
+  401|  5.97k|        let bytes = &self.first_block.bytes;
   402|       |
-  403|  5.65k|        seek_non_whitespace_forward_impl(bytes, from).or_else(|| {
+  403|  5.97k|        seek_non_whitespace_forward_impl(bytes, from).or_else(|| {
   404|       |            if self.middle.is_empty() {
   405|       |                self.seek_non_whitespace_forward_from_last(bytes.len())
   406|       |            } else {
   407|       |                self.seek_non_whitespace_forward_from_middle(bytes.len())
   408|       |            }
   409|       |        })
-  410|  5.65k|    }
+  410|  5.97k|    }
 _RNvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB5_19TwoSidesPaddedInput39seek_non_whitespace_backward_from_first:
-  436|  1.68k|    fn seek_non_whitespace_backward_from_first(&self, from: usize) -> Option<(usize, u8)> {
-  437|  1.68k|        debug_assert!(from < MAX_BLOCK_SIZE, "from is already outside of first");
-  438|  1.68k|        let bytes = &self.first_block.bytes;
+  436|  1.53k|    fn seek_non_whitespace_backward_from_first(&self, from: usize) -> Option<(usize, u8)> {
+  437|  1.53k|        debug_assert!(from < MAX_BLOCK_SIZE, "from is already outside of first");
+  438|  1.53k|        let bytes = &self.first_block.bytes;
   439|       |
-  440|  1.68k|        seek_non_whitespace_backward_impl(bytes, from)
-  441|  1.68k|    }
+  440|  1.53k|        seek_non_whitespace_backward_impl(bytes, from)
+  441|  1.53k|    }
 _RNvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB5_19TwoSidesPaddedInput39seek_non_whitespace_forward_from_middle:
-  412|     43|    fn seek_non_whitespace_forward_from_middle(&self, from: usize) -> Option<(usize, u8)> {
-  413|     43|        debug_assert!(from >= MAX_BLOCK_SIZE, "from is inside of first");
-  414|     43|        debug_assert!(
+  412|     16|    fn seek_non_whitespace_forward_from_middle(&self, from: usize) -> Option<(usize, u8)> {
+  413|     16|        debug_assert!(from >= MAX_BLOCK_SIZE, "from is inside of first");
+  414|     16|        debug_assert!(
   415|      0|            from < self.middle.len() + MAX_BLOCK_SIZE,
   416|      0|            "from is already outside of middle"
   417|       |        );
-  418|     43|        let bytes = self.middle;
+  418|     16|        let bytes = self.middle;
   419|       |
-  420|     43|        seek_non_whitespace_forward_impl(bytes, from - MAX_BLOCK_SIZE)
-  421|     43|            .map(|(x, y)| (x + MAX_BLOCK_SIZE, y))
-  422|     43|            .or_else(|| self.seek_non_whitespace_forward_from_last(bytes.len() + MAX_BLOCK_SIZE))
-  423|     43|    }
+  420|     16|        seek_non_whitespace_forward_impl(bytes, from - MAX_BLOCK_SIZE)
+  421|     16|            .map(|(x, y)| (x + MAX_BLOCK_SIZE, y))
+  422|     16|            .or_else(|| self.seek_non_whitespace_forward_from_last(bytes.len() + MAX_BLOCK_SIZE))
+  423|     16|    }
 _RNvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB5_19TwoSidesPaddedInput3new:
-  308|  22.4k|    pub(super) fn new(first: &'a PaddedBlock, middle: &'a [u8], last: &'a PaddedBlock) -> Self {
-  309|  22.4k|        Self {
-  310|  22.4k|            first_block: first,
-  311|  22.4k|            middle,
-  312|  22.4k|            last_block: last,
-  313|  22.4k|        }
-  314|  22.4k|    }
+  308|  22.3k|    pub(super) fn new(first: &'a PaddedBlock, middle: &'a [u8], last: &'a PaddedBlock) -> Self {
+  309|  22.3k|        Self {
+  310|  22.3k|            first_block: first,
+  311|  22.3k|            middle,
+  312|  22.3k|            last_block: last,
+  313|  22.3k|        }
+  314|  22.3k|    }
 _RNvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB5_19TwoSidesPaddedInput40seek_non_whitespace_backward_from_middle:
-  443|     21|    fn seek_non_whitespace_backward_from_middle(&self, from: usize) -> Option<(usize, u8)> {
-  444|     21|        debug_assert!(from >= MAX_BLOCK_SIZE, "from is inside of first");
-  445|     21|        debug_assert!(
+  443|      8|    fn seek_non_whitespace_backward_from_middle(&self, from: usize) -> Option<(usize, u8)> {
+  444|      8|        debug_assert!(from >= MAX_BLOCK_SIZE, "from is inside of first");
+  445|      8|        debug_assert!(
   446|      0|            from < self.middle.len() + MAX_BLOCK_SIZE,
   447|      0|            "from is already outside of middle"
   448|       |        );
-  449|     21|        let bytes = self.middle;
+  449|      8|        let bytes = self.middle;
   450|       |
-  451|     21|        seek_non_whitespace_backward_impl(bytes, from - MAX_BLOCK_SIZE)
-  452|     21|            .map(|(x, y)| (x + MAX_BLOCK_SIZE, y))
-  453|     21|            .or_else(|| self.seek_non_whitespace_backward_from_first(MAX_BLOCK_SIZE - 1))
-  454|     21|    }
+  451|      8|        seek_non_whitespace_backward_impl(bytes, from - MAX_BLOCK_SIZE)
+  452|      8|            .map(|(x, y)| (x + MAX_BLOCK_SIZE, y))
+  453|      8|            .or_else(|| self.seek_non_whitespace_backward_from_first(MAX_BLOCK_SIZE - 1))
+  454|      8|    }
 _RNvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB5_19TwoSidesPaddedInput9try_slice:
-  474|  2.17k|    pub(super) fn try_slice(&self, start: usize, len: usize) -> Option<&'a [u8]> {
-  475|  2.17k|        debug_assert!(len < MAX_BLOCK_SIZE, "cannot slice more than MAX_BLOCK_SIZE");
+  474|  2.18k|    pub(super) fn try_slice(&self, start: usize, len: usize) -> Option<&'a [u8]> {
+  475|  2.18k|        debug_assert!(len < MAX_BLOCK_SIZE, "cannot slice more than MAX_BLOCK_SIZE");
   476|       |
-  477|  2.17k|        if start < MAX_BLOCK_SIZE {
+  477|  2.18k|        if start < MAX_BLOCK_SIZE {
   478|  1.09k|            Some(self.slice_first(start, len))
   479|  1.08k|        } else if start < self.middle.len() + MAX_BLOCK_SIZE {
   480|      0|            Some(self.slice_middle(start, len))
   481|       |        } else {
   482|  1.08k|            self.slice_last(start, len)
   483|       |        }
-  484|  2.17k|    }
+  484|  2.18k|    }
 _RNvNtNtCs29MhAWKTduB_8rsonpath5input7padding32seek_non_whitespace_forward_impl:
   588|  12.4k|fn seek_non_whitespace_forward_impl(bytes: &[u8], from: usize) -> Option<(usize, u8)> {
   589|  12.4k|    let mut idx = from;
@@ -3747,84 +3747,84 @@ _RNvNtNtCs29MhAWKTduB_8rsonpath5input7padding32seek_non_whitespace_forward_impl:
   592|  12.4k|    }
   593|       |
   594|       |    loop {
-  595|  73.2k|        let b = bytes[idx];
-  596|  73.2k|        if !b.is_ascii_whitespace() {
+  595|  72.2k|        let b = bytes[idx];
+  596|  72.2k|        if !b.is_ascii_whitespace() {
   597|  11.8k|            return Some((idx, b));
-  598|  61.3k|        }
-  599|  61.3k|        idx += 1;
-  600|  61.3k|        if idx == bytes.len() {
-  601|    612|            return None;
-  602|  60.7k|        }
+  598|  60.4k|        }
+  599|  60.4k|        idx += 1;
+  600|  60.4k|        if idx == bytes.len() {
+  601|    585|            return None;
+  602|  59.8k|        }
   603|       |    }
   604|  12.4k|}
 _RNvNtNtCs29MhAWKTduB_8rsonpath5input7padding33seek_non_whitespace_backward_impl:
-  607|  3.33k|fn seek_non_whitespace_backward_impl(bytes: &[u8], from: usize) -> Option<(usize, u8)> {
-  608|  3.33k|    let mut idx = from;
-  609|  3.33k|    if idx >= bytes.len() {
+  607|  3.31k|fn seek_non_whitespace_backward_impl(bytes: &[u8], from: usize) -> Option<(usize, u8)> {
+  608|  3.31k|    let mut idx = from;
+  609|  3.31k|    if idx >= bytes.len() {
   610|      0|        return None;
-  611|  3.33k|    }
+  611|  3.31k|    }
   612|       |
   613|       |    loop {
   614|  12.9k|        let b = bytes[idx];
   615|  12.9k|        if !b.is_ascii_whitespace() {
-  616|  3.26k|            return Some((idx, b));
-  617|  9.72k|        }
-  618|  9.72k|        if idx == 0 {
-  619|     66|            return None;
-  620|  9.66k|        }
-  621|  9.66k|        idx -= 1;
+  616|  3.25k|            return Some((idx, b));
+  617|  9.70k|        }
+  618|  9.70k|        if idx == 0 {
+  619|     61|            return None;
+  620|  9.64k|        }
+  621|  9.64k|        idx -= 1;
   622|       |    }
-  623|  3.33k|}
+  623|  3.31k|}
 _RNvXs0_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB5_19TwoSidesPaddedInputNtB7_13SliceSeekable27seek_non_whitespace_forward:
-  141|  12.3k|    fn seek_non_whitespace_forward(&self, from: usize) -> Option<(usize, u8)> {
-  142|  12.3k|        if from < MAX_BLOCK_SIZE {
-  143|  5.65k|            self.seek_non_whitespace_forward_from_first(from)
-  144|  6.66k|        } else if from < self.middle.len() + MAX_BLOCK_SIZE {
+  141|  12.2k|    fn seek_non_whitespace_forward(&self, from: usize) -> Option<(usize, u8)> {
+  142|  12.2k|        if from < MAX_BLOCK_SIZE {
+  143|  5.97k|            self.seek_non_whitespace_forward_from_first(from)
+  144|  6.27k|        } else if from < self.middle.len() + MAX_BLOCK_SIZE {
   145|      0|            self.seek_non_whitespace_forward_from_middle(from)
   146|       |        } else {
-  147|  6.66k|            self.seek_non_whitespace_forward_from_last(from)
+  147|  6.27k|            self.seek_non_whitespace_forward_from_last(from)
   148|       |        }
-  149|  12.3k|    }
+  149|  12.2k|    }
 _RNvXs0_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB5_19TwoSidesPaddedInputNtB7_13SliceSeekable28seek_non_whitespace_backward:
-  153|  3.26k|    fn seek_non_whitespace_backward(&self, from: usize) -> Option<(usize, u8)> {
-  154|  3.26k|        if from < MAX_BLOCK_SIZE {
-  155|  1.64k|            self.seek_non_whitespace_backward_from_first(from)
-  156|  1.62k|        } else if from < self.middle.len() + MAX_BLOCK_SIZE {
+  153|  3.25k|    fn seek_non_whitespace_backward(&self, from: usize) -> Option<(usize, u8)> {
+  154|  3.25k|        if from < MAX_BLOCK_SIZE {
+  155|  1.48k|            self.seek_non_whitespace_backward_from_first(from)
+  156|  1.76k|        } else if from < self.middle.len() + MAX_BLOCK_SIZE {
   157|      0|            self.seek_non_whitespace_backward_from_middle(from)
   158|       |        } else {
-  159|  1.62k|            self.seek_non_whitespace_backward_from_last(from)
+  159|  1.76k|            self.seek_non_whitespace_backward_from_last(from)
   160|       |        }
-  161|  3.26k|    }
+  161|  3.25k|    }
 _RNCNvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB7_19TwoSidesPaddedInput10slice_last0Bb_:
-  497|    744|        (start < MAX_BLOCK_SIZE).then(|| &self.last_block.bytes[start..start + len])
+  497|    753|        (start < MAX_BLOCK_SIZE).then(|| &self.last_block.bytes[start..start + len])
 _RNCNvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB7_19TwoSidesPaddedInput37seek_non_whitespace_forward_from_last0Bb_:
-  433|  6.36k|            .map(|(x, y)| (x + self.middle.len() + MAX_BLOCK_SIZE, y))
+  433|  5.97k|            .map(|(x, y)| (x + self.middle.len() + MAX_BLOCK_SIZE, y))
 _RNCNvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB7_19TwoSidesPaddedInput38seek_non_whitespace_backward_from_last0Bb_:
-  464|  1.57k|            .map(|(x, y)| (x + self.middle.len() + MAX_BLOCK_SIZE, y))
+  464|  1.71k|            .map(|(x, y)| (x + self.middle.len() + MAX_BLOCK_SIZE, y))
 _RNCNvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB7_19TwoSidesPaddedInput38seek_non_whitespace_backward_from_lasts_0Bb_:
-  465|     50|            .or_else(|| {
-  466|     50|                if self.middle.is_empty() {
-  467|     29|                    self.seek_non_whitespace_backward_from_first(MAX_BLOCK_SIZE - 1)
+  465|     54|            .or_else(|| {
+  466|     54|                if self.middle.is_empty() {
+  467|     46|                    self.seek_non_whitespace_backward_from_first(MAX_BLOCK_SIZE - 1)
   468|       |                } else {
-  469|     21|                    self.seek_non_whitespace_backward_from_middle(self.middle.len() + MAX_BLOCK_SIZE - 1)
+  469|      8|                    self.seek_non_whitespace_backward_from_middle(self.middle.len() + MAX_BLOCK_SIZE - 1)
   470|       |                }
-  471|     50|            })
+  471|     54|            })
 _RNCNvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB7_19TwoSidesPaddedInput38seek_non_whitespace_forward_from_first0Bb_:
-  403|    158|        seek_non_whitespace_forward_impl(bytes, from).or_else(|| {
-  404|    158|            if self.middle.is_empty() {
-  405|    115|                self.seek_non_whitespace_forward_from_last(bytes.len())
+  403|    138|        seek_non_whitespace_forward_impl(bytes, from).or_else(|| {
+  404|    138|            if self.middle.is_empty() {
+  405|    122|                self.seek_non_whitespace_forward_from_last(bytes.len())
   406|       |            } else {
-  407|     43|                self.seek_non_whitespace_forward_from_middle(bytes.len())
+  407|     16|                self.seek_non_whitespace_forward_from_middle(bytes.len())
   408|       |            }
-  409|    158|        })
+  409|    138|        })
 _RNCNvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB7_19TwoSidesPaddedInput39seek_non_whitespace_forward_from_middle0Bb_:
-  421|     23|            .map(|(x, y)| (x + MAX_BLOCK_SIZE, y))
+  421|      7|            .map(|(x, y)| (x + MAX_BLOCK_SIZE, y))
 _RNCNvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB7_19TwoSidesPaddedInput39seek_non_whitespace_forward_from_middles_0Bb_:
-  422|     20|            .or_else(|| self.seek_non_whitespace_forward_from_last(bytes.len() + MAX_BLOCK_SIZE))
+  422|      9|            .or_else(|| self.seek_non_whitespace_forward_from_last(bytes.len() + MAX_BLOCK_SIZE))
 _RNCNvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB7_19TwoSidesPaddedInput40seek_non_whitespace_backward_from_middle0Bb_:
-  452|      5|            .map(|(x, y)| (x + MAX_BLOCK_SIZE, y))
+  452|      1|            .map(|(x, y)| (x + MAX_BLOCK_SIZE, y))
 _RNCNvMs2_NtNtCs29MhAWKTduB_8rsonpath5input7paddingNtB7_19TwoSidesPaddedInput40seek_non_whitespace_backward_from_middles_0Bb_:
-  453|     16|            .or_else(|| self.seek_non_whitespace_backward_from_first(MAX_BLOCK_SIZE - 1))
+  453|      7|            .or_else(|| self.seek_non_whitespace_backward_from_first(MAX_BLOCK_SIZE - 1))
 
 _RINvXNtNtCs29MhAWKTduB_8rsonpath5input5sliceRShNtB5_13SliceSeekable12seek_forwardKj1_ECscXExyV5GgSL_20fuzz_arbitrary_bytes:
    33|  3.82k|    fn seek_forward<const N: usize>(&self, from: usize, needles: [u8; N]) -> Option<(usize, u8)> {
@@ -3849,50 +3849,50 @@ _RINvXNtNtCs29MhAWKTduB_8rsonpath5input5sliceRShNtB5_13SliceSeekable12seek_forwa
    52|       |        }
    53|  3.82k|    }
 _RNvXNtNtCs29MhAWKTduB_8rsonpath5input5sliceRShNtB4_13SliceSeekable27seek_non_whitespace_forwardB6_:
-   56|  13.2k|    fn seek_non_whitespace_forward(&self, from: usize) -> Option<(usize, u8)> {
-   57|  13.2k|        let bytes = self.as_ref();
-   58|  13.2k|        let mut idx = from;
+   56|  13.3k|    fn seek_non_whitespace_forward(&self, from: usize) -> Option<(usize, u8)> {
+   57|  13.3k|        let bytes = self.as_ref();
+   58|  13.3k|        let mut idx = from;
    59|       |
-   60|  13.2k|        if idx >= bytes.len() {
+   60|  13.3k|        if idx >= bytes.len() {
    61|      0|            return None;
-   62|  13.2k|        }
+   62|  13.3k|        }
    63|       |
    64|       |        loop {
-   65|  22.0k|            let b = bytes[idx];
-   66|  22.0k|            if !b.is_ascii_whitespace() {
-   67|  13.1k|                return Some((idx, b));
-   68|  8.88k|            }
-   69|  8.88k|            idx += 1;
-   70|  8.88k|            if idx == bytes.len() {
-   71|     76|                return None;
-   72|  8.80k|            }
+   65|  21.4k|            let b = bytes[idx];
+   66|  21.4k|            if !b.is_ascii_whitespace() {
+   67|  13.2k|                return Some((idx, b));
+   68|  8.12k|            }
+   69|  8.12k|            idx += 1;
+   70|  8.12k|            if idx == bytes.len() {
+   71|     70|                return None;
+   72|  8.05k|            }
    73|       |        }
-   74|  13.2k|    }
+   74|  13.3k|    }
 _RNvXNtNtCs29MhAWKTduB_8rsonpath5input5sliceRShNtB4_13SliceSeekable28seek_non_whitespace_backwardB6_:
-   77|  1.97k|    fn seek_non_whitespace_backward(&self, from: usize) -> Option<(usize, u8)> {
-   78|  1.97k|        let bytes = self.as_ref();
-   79|  1.97k|        let mut idx = from;
+   77|  1.99k|    fn seek_non_whitespace_backward(&self, from: usize) -> Option<(usize, u8)> {
+   78|  1.99k|        let bytes = self.as_ref();
+   79|  1.99k|        let mut idx = from;
    80|       |
-   81|  1.97k|        if idx >= bytes.len() {
+   81|  1.99k|        if idx >= bytes.len() {
    82|      0|            return None;
-   83|  1.97k|        }
+   83|  1.99k|        }
    84|       |
    85|       |        loop {
-   86|  2.73k|            let b = bytes[idx];
-   87|  2.73k|            if !b.is_ascii_whitespace() {
-   88|  1.97k|                return Some((idx, b));
-   89|    760|            }
-   90|    760|            if idx == 0 {
-   91|      7|                return None;
-   92|    753|            }
-   93|    753|            idx -= 1;
+   86|  2.76k|            let b = bytes[idx];
+   87|  2.76k|            if !b.is_ascii_whitespace() {
+   88|  1.98k|                return Some((idx, b));
+   89|    779|            }
+   90|    779|            if idx == 0 {
+   91|      4|                return None;
+   92|    775|            }
+   93|    775|            idx -= 1;
    94|       |        }
-   95|  1.97k|    }
+   95|  1.99k|    }
 
 _RNvCs29MhAWKTduB_8rsonpath18is_json_whitespace:
-  309|  5.38k|pub(crate) fn is_json_whitespace(x: u8) -> bool {
-  310|  5.38k|    JSON_WHITESPACE_BYTES.contains(&x)
-  311|  5.38k|}
+  309|  5.40k|pub(crate) fn is_json_whitespace(x: u8) -> bool {
+  310|  5.40k|    JSON_WHITESPACE_BYTES.contains(&x)
+  311|  5.40k|}
 
 _RNvXs2_NtCs29MhAWKTduB_8rsonpath6resultINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB5_5MatchEINtB5_4SinkB18_E9add_matchCscXExyV5GgSL_20fuzz_arbitrary_bytes:
   145|  6.11k|    fn add_match(&mut self, data: D) -> Result<(), Infallible> {
@@ -3937,19 +3937,19 @@ _RNvMs1_NtNtCs29MhAWKTduB_8rsonpath6result5nodesINtB5_16InternalRecorderRShINtNt
   153|    549|        Self::Simple(SimpleRecorder::new(sink, leading_padding_len))
   154|    549|    }
 _RNvMs2_NtNtCs29MhAWKTduB_8rsonpath6result5nodesINtB5_14SimpleRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB7_5MatchEE12record_blockCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-  225|  1.72k|    fn record_block(&mut self, block: B) {
-  226|  1.72k|        if let Some(finished) = self.current_block.as_ref() {
-  227|  1.17k|            if let Some(node) = self.node.as_mut() {
+  225|  1.69k|    fn record_block(&mut self, block: B) {
+  226|  1.69k|        if let Some(finished) = self.current_block.as_ref() {
+  227|  1.14k|            if let Some(node) = self.node.as_mut() {
   228|       |                debug!("Continuing node, idx is {}", self.idx);
-  229|    443|                append_block(&mut node.buf, finished, self.idx, node.start_idx)
-  230|    728|            }
+  229|    437|                append_block(&mut node.buf, finished, self.idx, node.start_idx)
+  230|    706|            }
   231|       |
-  232|  1.17k|            self.idx += finished.len();
+  232|  1.14k|            self.idx += finished.len();
   233|    549|        }
   234|       |
-  235|  1.72k|        self.current_block = Some(block);
+  235|  1.69k|        self.current_block = Some(block);
   236|       |        debug!("New block, idx = {}", self.idx);
-  237|  1.72k|    }
+  237|  1.69k|    }
 _RNvMs2_NtNtCs29MhAWKTduB_8rsonpath6result5nodesINtB5_14SimpleRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB7_5MatchEE16try_record_matchCscXExyV5GgSL_20fuzz_arbitrary_bytes:
   269|  5.05k|    fn try_record_match(&mut self, idx: usize, depth: Depth, ty: MatchedNodeType) -> bool {
   270|  5.05k|        if self.node.is_some() {
@@ -4037,19 +4037,19 @@ _RNvMs2_NtNtCs29MhAWKTduB_8rsonpath6result5nodesINtB5_14SimpleRecorderRShINtNtCs
   222|    549|        }
   223|    549|    }
 _RNvMs3_NtNtCs29MhAWKTduB_8rsonpath6result5nodesINtB5_13StackRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB7_5MatchEE12record_blockCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-  339|    790|    fn record_block(&mut self, block: B) {
-  340|    790|        if let Some(finished) = self.current_block.as_ref() {
-  341|  49.4k|            for node in &mut self.stack {
+  339|    798|    fn record_block(&mut self, block: B) {
+  340|    798|        if let Some(finished) = self.current_block.as_ref() {
+  341|  50.1k|            for node in &mut self.stack {
   342|       |                debug!("Continuing node: {node:?}, idx is {}", self.idx);
-  343|  48.6k|                append_block(&mut node.buf, finished, self.idx, node.start_idx)
+  343|  49.3k|                append_block(&mut node.buf, finished, self.idx, node.start_idx)
   344|       |            }
   345|       |
-  346|    790|            self.idx += finished.len();
+  346|    798|            self.idx += finished.len();
   347|      0|        }
   348|       |
-  349|    790|        self.current_block = Some(block);
+  349|    798|        self.current_block = Some(block);
   350|       |        debug!("New block, idx = {}", self.idx);
-  351|    790|    }
+  351|    798|    }
 _RNvMs3_NtNtCs29MhAWKTduB_8rsonpath6result5nodesINtB5_13StackRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB7_5MatchEE12record_matchCscXExyV5GgSL_20fuzz_arbitrary_bytes:
   353|  15.3k|    fn record_match(&mut self, idx: usize, depth: Depth, ty: MatchedNodeType) {
   354|  15.3k|        let node = PartialNode {
@@ -4067,28 +4067,28 @@ _RNvMs3_NtNtCs29MhAWKTduB_8rsonpath6result5nodesINtB5_13StackRecorderRShINtNtCsh
 _RNvMs3_NtNtCs29MhAWKTduB_8rsonpath6result5nodesINtB5_13StackRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB7_5MatchEE23record_value_terminatorCscXExyV5GgSL_20fuzz_arbitrary_bytes:
   368|  4.39k|    fn record_value_terminator(&mut self, idx: usize, depth: Depth) -> Result<(), EngineError> {
   369|       |        debug!("Value terminator at {idx}, depth {depth}");
-  370|  9.79k|        while let Some(node) = self.stack.last() {
-  371|  9.26k|            if node.start_depth >= depth {
+  370|  9.80k|        while let Some(node) = self.stack.last() {
+  371|  9.28k|            if node.start_depth >= depth {
   372|       |                debug!("Mark node {node:?} as ended at {}", idx + 1);
-  373|  5.39k|                let mut node = self.stack.pop().expect("last was Some, pop must succeed");
-  374|  5.39k|                append_final_block(
-  375|  5.39k|                    &mut node.buf,
-  376|  5.39k|                    self.current_block
-  377|  5.39k|                        .as_ref()
-  378|  5.39k|                        .ok_or(EngineError::MissingOpeningCharacter())?,
-  379|  5.39k|                    self.idx,
-  380|  5.39k|                    node.start_idx,
-  381|  5.39k|                    idx + 1,
+  373|  5.40k|                let mut node = self.stack.pop().expect("last was Some, pop must succeed");
+  374|  5.40k|                append_final_block(
+  375|  5.40k|                    &mut node.buf,
+  376|  5.40k|                    self.current_block
+  377|  5.40k|                        .as_ref()
+  378|  5.40k|                        .ok_or(EngineError::MissingOpeningCharacter())?,
+  379|  5.40k|                    self.idx,
+  380|  5.40k|                    node.start_idx,
+  381|  5.40k|                    idx + 1,
   382|       |                );
-  383|  5.39k|                finalize_node(&mut node.buf, node.ty);
+  383|  5.40k|                finalize_node(&mut node.buf, node.ty);
   384|       |
   385|       |                debug!("Committing node: {node:?}");
-  386|  5.39k|                self.output_queue.insert(
-  387|  5.39k|                    node.id,
-  388|  5.39k|                    Match {
-  389|  5.39k|                        span_start: node.start_idx - self.leading_padding_len,
-  390|  5.39k|                        bytes: node.buf,
-  391|  5.39k|                    },
+  386|  5.40k|                self.output_queue.insert(
+  387|  5.40k|                    node.id,
+  388|  5.40k|                    Match {
+  389|  5.40k|                        span_start: node.start_idx - self.leading_padding_len,
+  390|  5.40k|                        bytes: node.buf,
+  391|  5.40k|                    },
   392|       |                );
   393|       |            } else {
   394|  3.87k|                break;
@@ -4105,50 +4105,50 @@ _RNvMs3_NtNtCs29MhAWKTduB_8rsonpath6result5nodesINtB5_13StackRecorderRShINtNtCsh
   405|  4.39k|        Ok(())
   406|  4.39k|    }
 _RNvNtNtCs29MhAWKTduB_8rsonpath6result5nodes12append_block:
-  410|  49.0k|fn append_block(dest: &mut Vec<u8>, src: &[u8], src_start: usize, read_start: usize) {
-  411|  49.0k|    if read_start >= src_start + src.len() {
-  412|    213|        return;
-  413|  48.8k|    }
+  410|  49.8k|fn append_block(dest: &mut Vec<u8>, src: &[u8], src_start: usize, read_start: usize) {
+  411|  49.8k|    if read_start >= src_start + src.len() {
+  412|    183|        return;
+  413|  49.6k|    }
   414|       |
-  415|  48.8k|    let to_extend = if read_start > src_start {
-  416|  10.6k|        let in_block_start = read_start - src_start;
-  417|  10.6k|        &src[in_block_start..]
+  415|  49.6k|    let to_extend = if read_start > src_start {
+  416|  10.9k|        let in_block_start = read_start - src_start;
+  417|  10.9k|        &src[in_block_start..]
   418|       |    } else {
-  419|  38.1k|        src
+  419|  38.7k|        src
   420|       |    };
   421|       |
-  422|  48.8k|    dest.extend(to_extend);
-  423|  49.0k|}
+  422|  49.6k|    dest.extend(to_extend);
+  423|  49.8k|}
 _RNvNtNtCs29MhAWKTduB_8rsonpath6result5nodes13finalize_node:
-  436|  9.72k|fn finalize_node(buf: &mut Vec<u8>, ty: MatchedNodeType) {
+  436|  9.73k|fn finalize_node(buf: &mut Vec<u8>, ty: MatchedNodeType) {
   437|       |    debug!("Finalizing node");
   438|       |
-  439|  9.72k|    if ty == MatchedNodeType::Atomic {
+  439|  9.73k|    if ty == MatchedNodeType::Atomic {
   440|       |        // Atomic nodes are finished when the next structural character is matched.
   441|       |        // The buffer includes that character and all preceding whitespace.
   442|       |        // We need to remove it before saving the result.
-  443|  7.21k|        if buf.len() <= 1 {
+  443|  7.23k|        if buf.len() <= 1 {
   444|       |            // This should never happen in a valid JSON, but we also don't want to panic if the file is invalid.
   445|  4.23k|            buf.clear()
   446|       |        } else {
-  447|  2.98k|            let mut i = buf.len() - 2;
-  448|  5.38k|            while is_json_whitespace(buf[i]) {
+  447|  3.00k|            let mut i = buf.len() - 2;
+  448|  5.40k|            while is_json_whitespace(buf[i]) {
   449|  2.40k|                i -= 1;
   450|  2.40k|            }
   451|       |
-  452|  2.98k|            buf.truncate(i + 1);
+  452|  3.00k|            buf.truncate(i + 1);
   453|       |        }
   454|  2.50k|    }
-  455|  9.72k|}
+  455|  9.73k|}
 _RNvNtNtCs29MhAWKTduB_8rsonpath6result5nodes18append_final_block:
-  426|  9.72k|fn append_final_block(dest: &mut Vec<u8>, src: &[u8], src_start: usize, read_start: usize, read_end: usize) {
+  426|  9.73k|fn append_final_block(dest: &mut Vec<u8>, src: &[u8], src_start: usize, read_start: usize, read_end: usize) {
   427|       |    debug!("src_start: {src_start}, read_start: {read_start}, read_end: {read_end}");
-  428|  9.72k|    debug_assert!(read_end >= src_start, "block cannot end before it starts");
-  429|  9.72k|    let in_block_start = read_start.saturating_sub(src_start);
-  430|  9.72k|    let in_block_end = read_end - src_start;
+  428|  9.73k|    debug_assert!(read_end >= src_start, "block cannot end before it starts");
+  429|  9.73k|    let in_block_start = read_start.saturating_sub(src_start);
+  430|  9.73k|    let in_block_end = read_end - src_start;
   431|       |
-  432|  9.72k|    dest.extend(&src[in_block_start..in_block_end]);
-  433|  9.72k|}
+  432|  9.73k|    dest.extend(&src[in_block_start..in_block_end]);
+  433|  9.73k|}
 _RNvXs0_NtNtCs29MhAWKTduB_8rsonpath6result5nodesINtB5_13NodesRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB7_5MatchEEINtB7_8RecorderB14_E12record_matchCscXExyV5GgSL_20fuzz_arbitrary_bytes:
    53|  20.1k|    fn record_match(&self, idx: usize, depth: Depth, ty: MatchedNodeType) -> Result<(), EngineError> {
    54|       |        debug!("Recording match at {idx}");
@@ -4163,17 +4163,17 @@ _RNvXs0_NtNtCs29MhAWKTduB_8rsonpath6result5nodesINtB5_13NodesRecorderRShINtNtCsh
    64|  9.13k|            .map_err(|err| EngineError::SinkError(Box::new(err)))
    65|  9.13k|    }
 _RNvMs1_NtNtCs29MhAWKTduB_8rsonpath6result5nodesINtB5_16InternalRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB7_5MatchEE12record_blockCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-  157|  2.51k|    fn record_block(&mut self, block: B) {
-  158|  2.51k|        match self {
-  159|  1.72k|            Self::Simple(r) => r.record_block(block),
-  160|    790|            Self::Stack(r) => r.record_block(block),
+  157|  2.49k|    fn record_block(&mut self, block: B) {
+  158|  2.49k|        match self {
+  159|  1.69k|            Self::Simple(r) => r.record_block(block),
+  160|    798|            Self::Stack(r) => r.record_block(block),
   161|      0|            Self::Transition => unreachable!(),
   162|       |        }
-  163|  2.51k|    }
+  163|  2.49k|    }
 _RNvXs_NtNtCs29MhAWKTduB_8rsonpath6result5nodesINtB4_13NodesRecorderRShINtNtCshDtJu3Ru83O_5alloc3vec3VecNtB6_5MatchEEINtB6_13InputRecorderB13_E18record_block_startCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-   42|  2.51k|    fn record_block_start(&self, new_block: B) {
-   43|  2.51k|        self.internal.borrow_mut().record_block(new_block)
-   44|  2.51k|    }
+   42|  2.49k|    fn record_block_start(&self, new_block: B) {
+   43|  2.49k|        self.internal.borrow_mut().record_block(new_block)
+   44|  2.49k|    }
 
 _RINvMNtNtCs29MhAWKTduB_8rsonpath6result12output_queueINtB3_11OutputQueueNtB5_5MatchE9output_toINtNtCshDtJu3Ru83O_5alloc3vec3VecB18_EECscXExyV5GgSL_20fuzz_arbitrary_bytes:
    52|    523|    pub(super) fn output_to<S>(&mut self, sink: &mut S) -> Result<(), S::Error>
@@ -4196,15 +4196,15 @@ _RNvMNtNtCs29MhAWKTduB_8rsonpath6result12output_queueINtB2_11OutputQueueNtB4_5Ma
    22|    321|        }
    23|    321|    }
 _RNvMNtNtCs29MhAWKTduB_8rsonpath6result12output_queueINtB2_11OutputQueueNtB4_5MatchE6insertCscXExyV5GgSL_20fuzz_arbitrary_bytes:
-   29|  5.39k|    pub(super) fn insert(&mut self, id: usize, node: D) {
-   30|  5.39k|        let actual_idx = id - self.offset;
+   29|  5.40k|    pub(super) fn insert(&mut self, id: usize, node: D) {
+   30|  5.40k|        let actual_idx = id - self.offset;
    31|       |
    32|  16.2k|        while self.nodes.len() <= actual_idx {
    33|  10.8k|            self.nodes.push(None);
    34|  10.8k|        }
    35|       |
-   36|  5.39k|        self.nodes[actual_idx] = Some(node);
-   37|  5.39k|    }
+   36|  5.40k|        self.nodes[actual_idx] = Some(node);
+   37|  5.40k|    }
 
 _RNvMs0_NtCs4qtBjdjJOwX_15rsonpath_syntax5errorNtB5_17ParseErrorBuilder3new:
    57|    549|    pub(crate) fn new() -> Self {
